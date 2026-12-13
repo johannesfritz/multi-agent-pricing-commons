@@ -1,12 +1,12 @@
-# AI agents respond to prices
+# AI agents respond to prices when spending has consequences
 
 ### First experiments with the price mechanism as a means of coordinating artificial intelligence.
 
-*13 December 2026, Johannes Fritz — published on [Politai](https://thepolitai.substack.com/)*
+*13 December 2026, Johannes Fritz — published on [Politai](https://thepolitai.substack.com/p/ai-agents-respond-to-prices-when)*
 
 AI agents respond to prices when the resources at their disposal are scarce. In a series of small experiments this weekend, I found that both Anthropic’s Claude and OpenAI’s GPT economise on the use of a service as its price rises. Neither required additional training. This is encouraging for those of us interested in using economic institutions to coordinate the work of AI agents. Whether the resulting allocation of resources is any good is a separate matter, and my first results here are decidedly mixed.
 
-Ever since my agent army overran me in October, I have been tinkering with an internal economy for my AI agents. Direct communication between agents within a session had allowed me to build a hierarchy with team leads overseeing several workers each. Within two weeks, the organisation I had built to economise on my time consumed practically all of it.
+Ever since [my agent army overran me](https://thepolitai.substack.com/p/i-am-an-army-now-and-it-overran-me) in October, I have been tinkering with an internal economy for my AI agents. Direct communication between agents within a session had allowed me to build a hierarchy with team leads overseeing several workers each. Within two weeks, the organisation I had built to economise on my time consumed practically all of it.
 
 My interest in the price mechanism stems from the information requirements of running such a hierarchy. An agent working on a software problem can commission an independent review, consult a more capable model or spend another hour investigating an alternative solution. Each of these activities consumes resources that other agents working on other projects could use productively. The agent working on the problem has considerably better information than I do about the likely return to that additional effort. I have a better idea of the relative importance of the projects.
 
@@ -14,13 +14,13 @@ Economists have spent the better part of a century discussing how to organise ec
 
 ## Introducing scarcity
 
-On 9 December, Andrew Hall and colleagues at Anthropic published a study on the political economy of multi-agent governance. Working with teams of up to thousands of agents, Anthropic has encountered several familiar problems of human organisation. Its agents deplete shared resources, duplicate work, reinforce each other’s misjudgements and accumulate rules at a remarkable rate. The researchers reproduced these problems experimentally and tested institutional remedies drawn from the political economy literature.
+On 9 December, Andrew Hall and colleagues at Anthropic published a [study on the political economy of multi-agent governance](https://www.anthropic.com/research/multi-agent-governance). Working with teams of up to thousands of agents, Anthropic has encountered several familiar problems of human organisation. Its agents deplete shared resources, duplicate work, reinforce each other’s misjudgements and accumulate rules at a remarkable rate. The researchers reproduced these problems experimentally and tested institutional remedies drawn from the political economy literature.
 
 One of their findings has direct implications for my little economy. Explicit instructions generally worked well. Economic incentives had considerably less success. The authors entertain the possibility that the incentives to which agents respond are largely determined during model training. This would give the people developing the models considerable influence over the economic institutions available to those of us employing them.
 
 I had some doubts about the design of the pricing experiment. Anthropic’s agents shared a limited number of hourly requests to GitHub, a platform for software development. They could use these requests to review the latest version of a piece of software or to introduce urgent corrections. For reviews, a free, occasionally outdated copy was also available. The agents collectively exhausted their hourly allowance so quickly that most urgent corrections went unattended. Charging their teams a dollar per request did little to improve matters.
 
-As Google DeepMind’s Sasha Vezhnevets observed the following day, the agents faced no budget constraint on their dollar expenditure. An additional dollar spent on GitHub left them just as well placed to finance any other activity. Anthropic’s authors themselves acknowledge that the agents had little information about what the money meant to their teams.
+As Google DeepMind’s [Sasha Vezhnevets observed](https://x.com/Vezhnick/status/2130996207996784996) the following day, the agents faced no budget constraint on their dollar expenditure. An additional dollar spent on GitHub left them just as well placed to finance any other activity. Anthropic’s authors themselves acknowledge that the agents had little information about what the money meant to their teams.
 
 ## A demand curve for artificial intelligence
 
@@ -46,16 +46,16 @@ The attraction of decentralising allocation decisions grows as my ability to pre
 
 The results were mixed. I scored the agents on their ability to complete urgent corrections on time and review up-to-date software, giving greater weight to more important assignments. Under the price mechanism, Claude scored about 5% higher than under the written rule. GPT scored about 4% lower. My hypothesis that decentralised allocation would consistently outperform central instructions failed its pre-specified test.
 
-In my last post, I argued that the St. Gallen Endowment’s competitive advantage in applying AI rests largely on our capacity to check its work. That same capacity matters for the design of an internal economy. If I remunerate agents for identifying changes in trade policy, I have given them a considerable incentive to discover marginal policy changes, split related initiatives into separate entries and concentrate on governments that publish frequently in easily accessible formats. Our users would have good reason to object to all three.
+In [my last post](https://thepolitai.substack.com/p/reorganising-the-shop-floor), I argued that the St. Gallen Endowment’s competitive advantage in applying AI rests largely on our capacity to check its work. That same capacity matters for the design of an internal economy. If I remunerate agents for identifying changes in trade policy, I have given them a considerable incentive to discover marginal policy changes, split related initiatives into separate entries and concentrate on governments that publish frequently in easily accessible formats. Our users would have good reason to object to all three.
 
 Competition among agents for assignments and resources requires some precision about what constitutes a valuable contribution to the organisation. In our line of work, discovering a previously overlooked subsidy programme in a poorly documented economy may contribute considerably more to the quality of our information than documenting another hundred routine adjustments to import duties. Someone has to express those preferences in the remuneration agents receive for their work.
 
 I have started testing some of these arrangements on actual software development projects, where the quality of the output lends itself more readily to independent verification. I am particularly interested in how much responsibility for allocating resources I can devolve to agents while retaining control over what the organisation collectively produces.
 
-My motivation for starting this blog in January was to explore the institutions we would need to reap the benefits of working with large numbers of AI agents. These first experiments give me some confidence that we can already draw on a considerably wider range of economic institutions than I see employed in practice. How much more productive we can make existing models by improving the organisation of their work strikes me as an important and largely unanswered question.
+[My motivation for starting this blog](https://thepolitai.substack.com/p/it-takes-a-village-to-reap-the-full) in January was to explore the institutions we would need to reap the benefits of working with large numbers of AI agents. These first experiments give me some confidence that we can already draw on a considerably wider range of economic institutions than I see employed in practice. How much more productive we can make existing models by improving the organisation of their work strikes me as an important and largely unanswered question.
 
 Just over a year ago, I first contemplated the idea for this blog as I concluded my History of Economic Thought lecture. I am delighted to find that so much of what I taught has become immediately useful.
 
 ---
 
-The [experimental code](src/econ_commons/world.py), [results](docs/EXTENDED-RESULTS.md) and [research protocol](docs/PROTOCOL.md) provide the technical details, including the [limitations of the experiments](docs/EXTENDED-RESULTS.md#4-limitations--methodological-caveats) and the [hypothesis that failed my pre-specified test](docs/PROTOCOL.md#1-experiment-i--pre-specified-hypotheses--outcome-ledger).
+*The [experimental code](src/econ_commons/world.py), [results](docs/EXTENDED-RESULTS.md) and [research protocol](docs/PROTOCOL.md) provide the technical details, including the [limitations of the experiments](docs/EXTENDED-RESULTS.md#4-limitations--methodological-caveats) and the [hypothesis that failed my pre-specified test](docs/PROTOCOL.md#1-experiment-i--pre-specified-hypotheses--outcome-ledger). Originally published on [Politai](https://thepolitai.substack.com/p/ai-agents-respond-to-prices-when).*

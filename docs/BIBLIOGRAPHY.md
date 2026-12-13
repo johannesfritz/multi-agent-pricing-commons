@@ -11,9 +11,9 @@
 
 ## 2. Direct December 2026 Reception Audit (9–13 December 2026)
 
-We found no earlier code audit of `apilimit.py:955–972` or binding-budget demand sweep on Anthropic's harness in our search across arXiv, GitHub, Substack, LessWrong, and Hacker News as of 13 December 2026. Early substantive responses engaged distinct axes:
+We found no earlier binding-budget demand sweep on Anthropic's `apilimit.py` harness in our search across arXiv, GitHub, Substack, LessWrong, and Hacker News as of 13 December 2026. Early substantive responses engaged key institutional axes:
 
-- **Vezhnevets, A. S. (`@Vezhnick`, Google DeepMind, 10 Dec 2026).** Linked Hall et al. to DeepMind's *AI Agents Can Self-Govern* (`arXiv:2612.07908`, 4 Dec 2026), focusing on peer sanctions and self-governance rather than the `$1` pricing code.
+- **Vezhnevets, A. S. (`@Vezhnick`, Google DeepMind, 10 Dec 2026).** In his [10 December thread](https://x.com/Vezhnick/status/2130996207996784996) engaging Hall et al., noted both that agents in Anthropic's pricing experiment faced no budget constraint on their dollar expenditure and linked Hall et al.'s governance findings to DeepMind's *AI Agents Can Self-Govern* (`arXiv:2612.07908`, 4 Dec 2026) on peer sanctions and self-governance.
 - **Davies, D. (*Back of Mind*, Substack, Dec 2026).** *"here for the Beer."* Critiques the political-economy framing through Stafford Beer's management cybernetics, attributing multi-agent bureaucracy and groupthink to black-box information architecture and context-window amnesia.
 - **Ke, H. (`kehao.me`, 10 Dec 2026).** *"The Second Half of Multi-Agent Governance."* Accepts Hall et al.'s commons result (rules beat fees) at face value and critiques storing compliance rules inside a shared writable medium, warning of authority capture and "repository tumors."
 - **Silk Data (`silkdata.tech`, Dec 2026).** Practitioner commentary illustrating how quickly secondary discussion extrapolated Hall et al.'s unbudgeted receipt into a general claim that LLMs treat abstract fees as meaningless text.

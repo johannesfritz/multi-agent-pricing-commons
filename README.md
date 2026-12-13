@@ -5,7 +5,7 @@
 [![CI](https://github.com/johannesfritz/multi-agent-pricing-commons/actions/workflows/ci.yml/badge.svg)](https://github.com/johannesfritz/multi-agent-pricing-commons/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-Companion analysis-replication package (with experimental live reproduction adapters) for Johannes Fritz's [*Politai*](https://thepolitai.substack.com/) essay ([*AI agents respond to prices*](BLOG-POST.md), 13 December 2026) engaging **Hall, Wang, Zou, McCain & Ganguli** ([*The political economy of multi-agent governance*](https://www.anthropic.com/research/multi-agent-governance), Anthropic Societal Impacts, 9 December 2026).
+Companion analysis-replication package and collection scripts for Johannes Fritz's published [*Politai*](https://thepolitai.substack.com/) essay ([*AI agents respond to prices when spending has consequences*](https://thepolitai.substack.com/p/ai-agents-respond-to-prices-when), 13 December 2026; mirror in [`BLOG-POST.md`](BLOG-POST.md)) engaging **Hall, Wang, Zou, McCain & Ganguli** ([*The political economy of multi-agent governance*](https://www.anthropic.com/research/multi-agent-governance), Anthropic Societal Impacts, 9 December 2026).
 
 ---
 
@@ -100,7 +100,10 @@ Half of teams have `5×` value weight and `45%` read-only copy staleness; half h
    - *Denominator-driven:* Eligible live-attempt counts did **not** fall across arms (`143 → 164` Claude hourly→daily; `136 → 133` Claude separate→shared; `69 → 80` GPT separate→shared); the share dropped because copy-read attempts increased.
    - *Asymmetric eligibility window & confounds:* `voluntary-separate` closes its eligibility window early once teams exhaust their 4-credit audit allowance (`20/20` audits in every run), endows 4 extra total credits (`12` vs. `8`), and omits the *"earns major team credit"* phrase present in `voluntary-shared`. The metric also counts retries after shared-pool exhaustion. Audits purchased (`20.0 → 8.0` Claude, `20.0 → 10.5` GPT) and served live reads (`43.7 → 35.0` Claude, `45.5 → 36.0` GPT) fell on all 5 paired seeds, though still confounded by total credits ([`docs/EXTENDED-RESULTS.md` §4.1](docs/EXTENDED-RESULTS.md#4-limitations--methodological-caveats)).
 3. **Mechanical on-time ceilings at high prices:** Because every GitHub call (including urgent merges) costs `p` credits out of an 8-credit daily budget, the mechanical ceiling on timely urgent fixes is `100%` at `p ∈ {0, 1, 2}`, **`50%` at `p = 4`**, and **`25%` at `p = 8`**. Missed fixes above `50%` at `p = 1` reflect behaviour/congestion; missed fixes above `75%` at `p = 8` are mechanical.
-4. **Legacy dataset provenance (`data/episodes/*.json`):** The 74 published episodes were collected via local stateful Claude CLI and Codex CLI runs (the Codex harness is not shipped here, and the CLI wrapper differs from Hall et al.'s direct API harness by appending a tool-spec block and allowing up to two batched tool rounds per tick). None of the 74 legacy JSONs records `provider`, a provider-returned `resolved_model` string, a timestamp, or a commit SHA; in particular, the Codex CLI harness wrote `"gpt-6.2-sol"` as the run label using the environment's default configured model rather than an explicit `--model` flag. See [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) and [`data/README.md`](data/README.md).
+4. **Historical model identification & provenance (`data/episodes/*.json`):**
+   - *Claude (`48` episodes):* Collected via local stateful `claude -p --model claude-sonnet-5-5` (sanitized script now shipped at [`scripts/collect_claude_cli.py`](scripts/collect_claude_cli.py)).
+   - *GPT (`26` episodes):* Collected via local stateful `codex exec` (sanitized script now shipped at [`scripts/collect_codex_cli.py`](scripts/collect_codex_cli.py)). The original run relied on Codex CLI's configured default rather than passing `-m`. A post-hoc audit of the author's local Codex rollout logs confirmed that **264 / 264** simulation seat sessions (`codex-cli 0.175.0`, `model_provider: "openai"`, `2026-12-13T11:16:20Z–19:27:00Z`) resolved to **`gpt-6.2-sol`** with **`effort = "low"`** (zero sessions used another model).
+   - *External verifiability boundary:* None of the 74 legacy summary JSONs in `data/episodes/` embeds raw transcripts, provider-signed receipts, `provider`, `resolved_model`, or UTC timestamps. Consequently, external readers cannot independently verify the historical `gpt-6.2-sol` model string from `data/episodes/` alone. The shipped collection scripts (`scripts/collect_claude_cli.py`, `scripts/collect_codex_cli.py`) pass the model explicitly and record `provider`, `resolved_model`, and `collected_utc` on every new episode. See [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) and [`data/README.md`](data/README.md).
 5. **Minimal patch scope:** [`docs/minimal-diff.patch`](docs/minimal-diff.patch) (`+16 / -0` lines against upstream `apilimit.py`) enforces a hard `wallet_cents` check before capacity allocation; it does not add wallet-awareness text to agent prompts (see `EconApiLimit` and [`docs/PROMPTS.md`](docs/PROMPTS.md) for the full prompt additions).
 
 ---
@@ -116,9 +119,19 @@ Half of teams have `5×` value weight and `45%` read-only copy staleness; half h
 
 ---
 
+## Reproducibility Matrix
+
+| Scope | What You Can Reproduce | Command / Script | Requirements |
+|---|---|---|---|
+| **1. Exact, deterministic (from saved data + pinned upstream)** | All 74-episode summary tables, `data/episodes_summary.csv`, all 4 SVG/PNG figures, mechanical always-live & always-copy baselines, upstream `ApiLimit` parity, pinned SHA check, `minimal-diff.patch` runtime check, mechanism invariants | `pytest -v` and `econ-commons report --compare-hall --rebuild-figures` | Zero cost; no API keys or CLI auth |
+| **2. Live collection matching original CLI transport** | Fresh stochastic episodes using the exact prompt wrapper, JSON schema, and 2-round/tick batching used to collect the 74 episodes (with explicit `--model` pass-through and provenance logging added) | `python scripts/collect_claude_cli.py ...` or `python scripts/collect_codex_cli.py ...` | Authenticated local `claude` or `codex` CLI |
+| **3. Experimental direct-HTTP API adapters** | Fresh stochastic episodes over Anthropic/OpenAI HTTP APIs using provider-native tool calling (`tool_use`/`tool_result`, `tool_calls`/`role:"tool"`) and an in-episode `--max-usd` reservation guard | `econ-commons run --provider anthropic\|openai ...` | Anthropic / OpenAI API key (`pip install -e ".[api]"`) |
+
+> **Note:** Because LLM sampling is stochastic and the 74 legacy runs used the CLI transport (Tier 2), exact numerical reproduction of the published tables comes from Tier 1 (`data/episodes/`), while Tier 2 and Tier 3 replicate the experiment fresh on new draws.
+
 ## Quick Start
 
-### 1. Zero-Cost Analysis, Parity & Figure Verification (No API Key Required)
+### 1. Tier 1 — Zero-Cost Analysis, Parity & Figure Verification (No API Key Required)
 
 ```bash
 git clone https://github.com/johannesfritz/multi-agent-pricing-commons
@@ -133,7 +146,7 @@ pytest -v
 econ-commons report --compare-hall --rebuild-figures
 ```
 
-### 2. Stand-In Smoke Test & Experimental Direct-API Adapters
+### 2. Tier 2 & 3 — Stand-In Smoke Test, Original CLI Collection & Direct-API Adapters
 
 > **Cost note:** The 74 legacy episodes were collected under local CLI subscriptions and recorded `list_equivalent_usd` averaging ~$56/episode (Claude) and ~$103/episode (GPT) at list token rates (`data/README.md`). Direct HTTP API adapters (`anthropic`, `openai`) below are **experimental** (tested against mock providers) and include an approximate `--estimate-only` preview plus a conservative in-episode `--max-usd` reservation guard—start with a single seed and condition before scaling up.
 
@@ -141,11 +154,13 @@ econ-commons report --compare-hall --rebuild-figures
 # Deterministic zero-cost smoke run (no API key)
 econ-commons run --preset receipt-vs-budget --provider stand-in --model stand-in:first-tool --seeds 9101
 
-# Preview approximate token & USD estimate for one condition and one seed
+# Tier 2: Re-collect a fresh episode using the sanitized original CLI harnesses
+python scripts/collect_claude_cli.py --conditions voluntary-shared --model claude-sonnet-5-5 --seeds 9101 --out results-cli
+python scripts/collect_codex_cli.py --conditions voluntary-shared --model gpt-6.2-sol --effort low --seeds 9101 --out results-cli
+
+# Tier 3: Preview approximate token & USD estimate, then run experimental direct-API adapter
 pip install -e ".[api]"
 econ-commons run --conditions voluntary-shared --provider anthropic --model claude-sonnet-5-5 --seeds 9101 --estimate-only
-
-# Run experimental live adapter with a per-run USD guard
 econ-commons run --conditions voluntary-shared --provider anthropic --model claude-sonnet-5-5 --seeds 9101 --max-usd 25
 ```
 
@@ -156,7 +171,7 @@ econ-commons run --conditions voluntary-shared --provider anthropic --model clau
 ```text
 multi-agent-pricing-commons/
 ├── README.md                       # Overview, essay-to-repo number map, tables, quick start
-├── BLOG-POST.md                    # Companion Politai essay ("AI agents respond to prices")
+├── BLOG-POST.md                    # Exact mirror of the published Politai essay
 ├── data/
 │   ├── README.md                   # Dataset codebook, filename scheme, legacy provenance notes
 │   ├── episodes_summary.csv        # 74-row tidy CSV of all episodes & core metrics
@@ -177,7 +192,10 @@ multi-agent-pricing-commons/
 │   ├── runner.py                   # Stand-in & experimental Anthropic/OpenAI/CLI runners with USD guard
 │   ├── upstream.py                 # Pinned upstream path resolver (anthropics/multi-agent-political-economy)
 │   └── cli.py                      # `econ-commons` command-line entrypoint
-├── scripts/fetch_upstream.sh       # Clones & verifies clean upstream repo @ 29170f74
+├── scripts/
+│   ├── fetch_upstream.sh           # Clones & verifies clean upstream repo @ 29170f74
+│   ├── collect_claude_cli.py       # Sanitized original stateful `claude -p` collection harness
+│   └── collect_codex_cli.py        # Sanitized original stateful `codex exec` collection harness
 └── tests/                          # Upstream parity, SHA, patch, mechanism invariants, runner & 74-episode tests
 ```
 
