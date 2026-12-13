@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch pinned upstream Anthropic harness (unmodified)
+        run: ./scripts/fetch_upstream.sh
+      - name: Install package and dev tools
+        run: pip install -e ".[dev]"
+      - name: Run full pytest suite (parity, invariants, stand-in smoke, 74-episode consistency)
+        run: pytest -v
+      - name: Verify CLI report and figure generation
+        run: econ-commons report --compare-hall --rebuild-figures
+      - name: Verify zero-cost stand-in runner
+        run: econ-commons run --preset receipt-vs-budget --provider stand-in --model stand-in:first-tool --seeds 9101 --n 6 --ticks 12 --out /tmp/ci-smoke

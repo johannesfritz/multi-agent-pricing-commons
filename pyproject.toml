@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multi-agent-pricing-commons"
+version = "1.0.0"
+description = "When Do Prices Work for LLM Agents? Binding Budgets, Opportunity Cost, and Demand Curves on Anthropic's API-Limit Commons"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.11"
+authors = [
+    {name = "Johannes Fritz", email = "johannes.fritz@sgept.org"},
+]
+keywords = ["llm", "multi-agent", "political-economy", "mechanism-design", "demand-curves", "commons"]
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+api = ["anthropic>=0.40.0", "openai>=1.50.0"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+econ-commons = "econ_commons.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

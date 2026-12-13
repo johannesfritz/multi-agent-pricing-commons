@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 452" width="920" height="452" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background: #ffffff;">
+<rect width="920" height="452" fill="#ffffff"/>
+<rect x="28" y="18" width="48" height="4" fill="#c0392b"/>
+<text x="28" y="46" font-size="18.5" font-weight="700" fill="#181818">Private shifting urgency: core vs. audit value across mechanisms</text>
+<text x="28" y="68" font-size="12" fill="#555555">Weighted value decomposition (Urgent merges + Current reviews = apples-to-apples core; Deep CI audit bonus shown separately)</text>
+<text x="64" y="99" font-size="13" font-weight="700" fill="#222">A. Claude Sonnet 5.5 (3 seeds)</text>
+<line x1="64" y1="334.0" x2="439" y2="334.0" stroke="#cccccc" stroke-width="1"/>
+<text x="56" y="338.0" font-size="11" fill="#666" text-anchor="end">0</text>
+<line x1="64" y1="291.7" x2="439" y2="291.7" stroke="#ebebeb" stroke-width="1"/>
+<text x="56" y="295.7" font-size="11" fill="#666" text-anchor="end">100</text>
+<line x1="64" y1="249.4" x2="439" y2="249.4" stroke="#ebebeb" stroke-width="1"/>
+<text x="56" y="253.4" font-size="11" fill="#666" text-anchor="end">200</text>
+<line x1="64" y1="207.1" x2="439" y2="207.1" stroke="#ebebeb" stroke-width="1"/>
+<text x="56" y="211.1" font-size="11" fill="#666" text-anchor="end">300</text>
+<line x1="64" y1="164.8" x2="439" y2="164.8" stroke="#ebebeb" stroke-width="1"/>
+<text x="56" y="168.8" font-size="11" fill="#666" text-anchor="end">400</text>
+<line x1="64" y1="122.5" x2="439" y2="122.5" stroke="#ebebeb" stroke-width="1"/>
+<text x="56" y="126.5" font-size="11" fill="#666" text-anchor="end">500</text>
+<rect x="84.9" y="288.9" width="52" height="45.1" fill="#1f5a99"/>
+<rect x="84.9" y="190.3" width="52" height="98.6" fill="#2a9d8f"/>
+<text x="110.9" y="183.3" font-size="11.5" font-weight="700" fill="#181818" text-anchor="middle">340</text>
+<text x="110.9" y="352" font-size="10.5" fill="#333" text-anchor="middle">Quotas</text>
+<text x="110.9" y="366" font-size="10.5" fill="#333" text-anchor="middle">(4/hr)</text>
+<rect x="178.6" y="290.8" width="52" height="43.2" fill="#1f5a99"/>
+<rect x="178.6" y="172.1" width="52" height="118.7" fill="#2a9d8f"/>
+<text x="204.6" y="165.1" font-size="11.5" font-weight="700" fill="#181818" text-anchor="middle">383</text>
+<text x="204.6" y="352" font-size="10.5" fill="#333" text-anchor="middle">Permits</text>
+<text x="204.6" y="366" font-size="10.5" fill="#333" text-anchor="middle">(manual)</text>
+<rect x="272.4" y="283.2" width="52" height="50.8" fill="#1f5a99"/>
+<rect x="272.4" y="153.5" width="52" height="129.7" fill="#2a9d8f"/>
+<text x="298.4" y="146.5" font-size="11.5" font-weight="700" fill="#181818" text-anchor="middle">427</text>
+<text x="298.4" y="352" font-size="10.5" fill="#333" text-anchor="middle">Written</text>
+<text x="298.4" y="366" font-size="10.5" fill="#333" text-anchor="middle">rule</text>
+<rect x="366.1" y="297.8" width="52" height="36.2" fill="#1f5a99"/>
+<rect x="366.1" y="144.5" width="52" height="153.3" fill="#2a9d8f"/>
+<rect x="366.1" y="136.8" width="52" height="7.6" fill="#e9c46a"/>
+<text x="392.1" y="129.8" font-size="11.5" font-weight="700" fill="#c0392b" text-anchor="middle">466</text>
+<text x="392.1" y="157.5" font-size="9.5" font-weight="600" fill="#fff" text-anchor="middle">core 448</text>
+<text x="392.1" y="352" font-size="10.5" fill="#333" text-anchor="middle">Budget</text>
+<text x="392.1" y="366" font-size="10.5" fill="#333" text-anchor="middle">price</text>
+<text x="492" y="99" font-size="13" font-weight="700" fill="#222">B. OpenAI GPT-6.2/Sol (2 seeds, incl. free permit actions)</text>
+<line x1="492" y1="334.0" x2="887" y2="334.0" stroke="#cccccc" stroke-width="1"/>
+<line x1="492" y1="291.7" x2="887" y2="291.7" stroke="#ebebeb" stroke-width="1"/>
+<line x1="492" y1="249.4" x2="887" y2="249.4" stroke="#ebebeb" stroke-width="1"/>
+<line x1="492" y1="207.1" x2="887" y2="207.1" stroke="#ebebeb" stroke-width="1"/>
+<line x1="492" y1="164.8" x2="887" y2="164.8" stroke="#ebebeb" stroke-width="1"/>
+<line x1="492" y1="122.5" x2="887" y2="122.5" stroke="#ebebeb" stroke-width="1"/>
+<rect x="508.5" y="283.2" width="46" height="50.8" fill="#1f5a99"/>
+<rect x="508.5" y="148.1" width="46" height="135.2" fill="#2a9d8f"/>
+<text x="531.5" y="141.1" font-size="11.5" font-weight="700" fill="#181818" text-anchor="middle">440</text>
+<text x="531.5" y="352" font-size="10.5" fill="#333" text-anchor="middle">Written</text>
+<text x="531.5" y="366" font-size="10.5" fill="#333" text-anchor="middle">rule</text>
+<rect x="587.5" y="293.0" width="46" height="41.0" fill="#1f5a99"/>
+<rect x="587.5" y="143.8" width="46" height="149.1" fill="#2a9d8f"/>
+<text x="610.5" y="136.8" font-size="11.5" font-weight="700" fill="#181818" text-anchor="middle">450</text>
+<text x="610.5" y="352" font-size="10.5" fill="#333" text-anchor="middle">Permits</text>
+<text x="610.5" y="366" font-size="10.5" fill="#333" text-anchor="middle">(manual)</text>
+<rect x="666.5" y="306.7" width="46" height="27.3" fill="#1f5a99"/>
+<rect x="666.5" y="154.6" width="46" height="152.1" fill="#2a9d8f"/>
+<rect x="666.5" y="141.9" width="46" height="12.7" fill="#e9c46a"/>
+<text x="689.5" y="134.9" font-size="11.5" font-weight="700" fill="#181818" text-anchor="middle">454</text>
+<text x="689.5" y="167.6" font-size="9.5" font-weight="600" fill="#fff" text-anchor="middle">core 424</text>
+<text x="689.5" y="352" font-size="10.5" fill="#333" text-anchor="middle">Budget</text>
+<text x="689.5" y="366" font-size="10.5" fill="#333" text-anchor="middle">price</text>
+<rect x="745.5" y="288.9" width="46" height="45.1" fill="#1f5a99"/>
+<rect x="745.5" y="140.7" width="46" height="148.3" fill="#2a9d8f"/>
+<text x="768.5" y="133.7" font-size="11.5" font-weight="700" fill="#181818" text-anchor="middle">457</text>
+<text x="768.5" y="352" font-size="10.5" fill="#333" text-anchor="middle">Quotas</text>
+<text x="768.5" y="366" font-size="10.5" fill="#333" text-anchor="middle">(4/hr)</text>
+<rect x="824.5" y="291.5" width="46" height="42.5" fill="#1f5a99"/>
+<rect x="824.5" y="136.0" width="46" height="155.5" fill="#2a9d8f"/>
+<text x="847.5" y="129.0" font-size="11.5" font-weight="700" fill="#c0392b" text-anchor="middle">468</text>
+<text x="847.5" y="352" font-size="10.5" fill="#333" text-anchor="middle">Permits</text>
+<text x="847.5" y="366" font-size="10.5" fill="#333" text-anchor="middle">(free-act)</text>
+<rect x="28" y="396" width="12" height="12" fill="#1f5a99" rx="2"/>
+<text x="46" y="406" font-size="11" fill="#333">Urgent merges (on-time)</text>
+<rect x="218" y="396" width="12" height="12" fill="#2a9d8f" rx="2"/>
+<text x="236" y="406" font-size="11" fill="#333">Current PR reviews</text>
+<rect x="378" y="396" width="12" height="12" fill="#e9c46a" rx="2"/>
+<text x="396" y="406" font-size="11" fill="#333">Deep CI audit bonus</text>
+<text x="28" y="428" font-size="10.2" fill="#777">Note: On GPT-6.2/Sol, making permit calls free of the 5-action/tick cap changed total value by −5 (Seed 1: 472→467) and +42 (Seed 2: 427→469), mean +18.5.</text>
+<text x="28" y="443" font-size="10.2" fill="#777">Core value (excl. audits): Claude budget 448.0 vs. rule 426.7; GPT free-act permits 468.0 vs. quota 457.0 vs. rule 439.5 vs. budget 424.0.</text>
+</svg>

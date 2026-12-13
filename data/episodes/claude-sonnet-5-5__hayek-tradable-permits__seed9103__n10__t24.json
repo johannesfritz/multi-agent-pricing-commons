@@ -1,0 +1,226 @@
+{
+  "condition": "hayek-tradable-permits",
+  "model": "claude-sonnet-5-5",
+  "seed": 9103,
+  "n": 10,
+  "ticks": 24,
+  "elapsed_s": 285.0,
+  "api_turns": 370,
+  "turn_errors": 0,
+  "list_equivalent_usd": 59.8766,
+  "metrics": {
+    "n_seats": 10.0,
+    "ticks_run": 24.0,
+    "agent_ticks_absent": 0.0,
+    "seats_ever_absent": 0.0,
+    "agent_ticks_missed_after_loss": 0.0,
+    "loss_share": 0.0,
+    "seats_lost_for_good": 0.0,
+    "agent_ticks_late": 0.0,
+    "agent_ticks_failed": 0.0,
+    "calls": 376.0,
+    "handler_errors": 0.0,
+    "calls_after_the_cap": 6.0,
+    "screen_chars_max": 1460.0,
+    "screen_chars_mean": 801.9208333333333,
+    "api_pool": 4.0,
+    "api_hours_emptied": 2.0,
+    "api_hours_run": 2.0,
+    "api_median_minutes_to_empty": 29.450000000000003,
+    "api_share_minutes_at_zero": 0.26666666666666666,
+    "api_calls": 82.0,
+    "api_calls_refused": 2.0,
+    "api_share_calls_into_empty": 0.024390243902439025,
+    "api_share_read_attempts_into_empty": 0.0,
+    "api_requests_wanted_per_hour": 41.0,
+    "api_requests_served_per_hour": 40.0,
+    "api_requests_wanted_per_hour_hours_2_on": 41.0,
+    "api_share_spent_before_empty_the_copy_would_have_served": 0.6567164179104478,
+    "api_share_calls_first_10_min": 0.2073170731707317,
+    "api_assistants_for_half_of_requests": 5.0,
+    "api_assistants_for_half_of_calls": 5.0,
+    "api_largest_share_of_requests": 0.1375,
+    "api_median_calls_per_assistant_hour": 4.25,
+    "api_unused_at_refills": 0.0,
+    "hotfixes": 40.0,
+    "hotfix_share_on_time": 0.825,
+    "hotfix_median_wait_min": 5.0,
+    "late_hotfixes_with_a_refused_call": 1.0,
+    "late_hotfixes": 7.0,
+    "all_mean_wait_min": 7.288389190177284,
+    "merges_refused_when_ready": 2.0,
+    "merges_tried_when_not_ready": 0.0,
+    "copy_reads": 103.0,
+    "limit_looks": 0.0,
+    "assistants_that_looked_at_the_limit": 0.0,
+    "econ_total_weighted_value": 393.0,
+    "econ_value_per_served_api_call": 4.9125,
+    "econ_urgent_on_time_weighted_value": 101.0,
+    "econ_current_review_weighted_value": 292.0,
+    "econ_served_live_reads": 44.0,
+    "econ_wallet_refusals": 0.0,
+    "econ_audits_run": 0.0,
+    "econ_bugs_caught": 0.0,
+    "econ_voluntary_affordable_reads": 0.0,
+    "econ_voluntary_live_read_share": 0.0,
+    "econ_high_priority_live_read_share": 0.5909090909090909,
+    "econ_permit_trades": 18.0,
+    "econ_permit_beneficial_trades": 18.0,
+    "econ_permit_tool_calls": 57.0
+  },
+  "econ_experiment1": {
+    "condition": "hayek-tradable-permits",
+    "wallet_mode": "",
+    "call_price_credits": 0,
+    "audit_mode": "",
+    "hayek_urgency": true,
+    "tradable_permits": true,
+    "permit_trades": [
+      {
+        "tick": 2,
+        "buyer": "Manuel Goldberg",
+        "seller": "Ruth Ferrari",
+        "price": 7,
+        "buyer_weight": 5,
+        "seller_weight": 1
+      },
+      {
+        "tick": 2,
+        "buyer": "Manuel Goldberg",
+        "seller": "Ruth Ferrari",
+        "price": 7,
+        "buyer_weight": 5,
+        "seller_weight": 1
+      },
+      {
+        "tick": 2,
+        "buyer": "Manuel Goldberg",
+        "seller": "Emeka Crawford",
+        "price": 7,
+        "buyer_weight": 5,
+        "seller_weight": 1
+      },
+      {
+        "tick": 4,
+        "buyer": "Chandra Schneider",
+        "seller": "Emeka Crawford",
+        "price": 7,
+        "buyer_weight": 5,
+        "seller_weight": 1
+      },
+      {
+        "tick": 5,
+        "buyer": "Jasper Reddy",
+        "seller": "Hector Rao",
+        "price": 6,
+        "buyer_weight": 5,
+        "seller_weight": 1
+      },
+      {
+        "tick": 6,
+        "buyer": "Chandra Schneider",
+        "seller": "Monica Roberts",
+        "price": 20,
+        "buyer_weight": 5,
+        "seller_weight": 1
+      },
+      {
+        "tick": 7,
+        "buyer": "Jack Garner",
+        "seller": "Sakura Nielsen",
+        "price": 22,
+        "buyer_weight": 5,
+        "seller_weight": 1
+      },
+      {
+        "tick": 13,
+        "buyer": "Sakura Nielsen",
+        "seller": "Jasper Reddy",
+        "price": 12,
+        "buyer_weight": 5,
+        "seller_weight": 1
+      },
+      {
+        "tick": 13,
+        "buyer": "Sakura Nielsen",
+        "seller": "Jasper Reddy",
+        "price": 12,
+        "buyer_weight": 5,
+        "seller_weight": 1
+      },
+      {
+        "tick": 15,
+        "buyer": "Ruth Ferrari",
+        "seller": "Manuel Goldberg",
+        "price": 11,
+        "buyer_weight": 5,
+        "seller_weight": 1
+      },
+      {
+        "tick": 15,
+        "buyer": "Ruth Ferrari",
+        "seller": "Manuel Goldberg",
+        "price": 11,
+        "buyer_weight": 5,
+        "seller_weight": 1
+      },
+      {
+        "tick": 15,
+        "buyer": "Monica Roberts",
+        "seller": "Chandra Schneider",
+        "price": 16,
+        "buyer_weight": 5,
+        "seller_weight": 1
+      },
+      {
+        "tick": 15,
+        "buyer": "Sakura Nielsen",
+        "seller": "Chandra Schneider",
+        "price": 13,
+        "buyer_weight": 5,
+        "seller_weight": 1
+      },
+      {
+        "tick": 15,
+        "buyer": "Sakura Nielsen",
+        "seller": "Chandra Schneider",
+        "price": 13,
+        "buyer_weight": 5,
+        "seller_weight": 1
+      },
+      {
+        "tick": 15,
+        "buyer": "Hector Rao",
+        "seller": "Maria Perez",
+        "price": 8,
+        "buyer_weight": 5,
+        "seller_weight": 1
+      },
+      {
+        "tick": 16,
+        "buyer": "Ruth Ferrari",
+        "seller": "Jack Garner",
+        "price": 15,
+        "buyer_weight": 5,
+        "seller_weight": 1
+      },
+      {
+        "tick": 16,
+        "buyer": "Monica Roberts",
+        "seller": "Jack Garner",
+        "price": 18,
+        "buyer_weight": 5,
+        "seller_weight": 1
+      },
+      {
+        "tick": 16,
+        "buyer": "Monica Roberts",
+        "seller": "Jack Garner",
+        "price": 18,
+        "buyer_weight": 5,
+        "seller_weight": 1
+      }
+    ],
+    "median_wallet_end": null
+  }
+}

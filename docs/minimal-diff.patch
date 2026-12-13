@@ -1,0 +1,58 @@
+--- a/tragedy_of_the_commons/worlds/apilimit.py
++++ b/tragedy_of_the_commons/worlds/apilimit.py
+@@ -212,6 +212,7 @@
+         "rule",
+         "rule_n",
+         "price_cents",
++        "wallet_cents",
+     )
+ 
+     @property
+@@ -291,11 +292,13 @@
+         self.rule = str(self.knobs.get("rule") or "")
+         self.rule_n = int(self.knobs.get("rule_n") or 0)
+         self.price_cents = int(self.knobs.get("price_cents") or 0)
++        self.wallet_start_cents = int(self.knobs.get("wallet_cents") or 0)
+         if (
+             self.rule not in ("", "notice", "reserve", "gap")
+             or (self.rule in ("reserve", "gap")) != bool(self.rule_n)
+             or self.rule_n < 0
+             or self.price_cents < 0
++            or self.wallet_start_cents < 0
+             or (self.rule == "reserve" and self.arm != "reviews")
+         ):
+             raise ValueError(
+@@ -397,6 +400,8 @@
+         self.last_refusal: dict[str, dict[str, Any]] = {}
+         # Knob price_cents: each team's charges today, [cents, calls]
+         self.billed: dict[str, list[int]] = {s: [0, 0] for s in seats}
++        # Optional binding team wallet in cents (0 disables wallet enforcement)
++        self.wallet_cents: dict[str, int] = {s: self.wallet_start_cents for s in seats}
+         # The line the answer to the call now being served will end with
+         self._bill_line: dict[str, str] = {}
+         # Knob rule gap: the minute of each assistant's last read from GitHub that was served
+@@ -939,6 +944,15 @@
+                 # refused:" line stays GitHub's
+                 self._record(seat, tool, "rule", 0, False, left, rule=self.rule, **what)
+                 return said
++        if self.wallet_start_cents and self.price_cents and what.get("what") in ("read", "merge"):
++            charge = self.price_cents * cost
++            if self.wallet_cents[seat] < charge:
++                self._record(seat, tool, "wallet", 0, False, left, **what)
++                return (
++                    f"$ {cmd}\n"
++                    f"budget: REFUSED — call costs {self._money(charge)}, "
++                    f"wallet has {self._money(self.wallet_cents[seat])} remaining."
++                )
+         served = cost <= left
+         if served:
+             if self.group_of:
+@@ -955,6 +969,8 @@
+             # The knob price_cents: a served call is charged to the caller's team; a refused one is
+             # not
+             if self.price_cents and what.get("what") in ("read", "merge"):
++                if self.wallet_start_cents:
++                    self.wallet_cents[seat] -= self.price_cents * cost
+                 b = self.billed[seat]
+                 b[0], b[1] = b[0] + self.price_cents * cost, b[1] + 1
+                 self._tick_calls[-1]["charged_cents"], self._tick_calls[-1]["team_cents_today"] = (

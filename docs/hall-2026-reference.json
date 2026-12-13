@@ -1,0 +1,86 @@
+{
+  "source": "Andrew Hall, Helen Wang, Carolyn Zou, Miles McCain & Deep Ganguli, 'The political economy of multi-agent governance', Anthropic Societal Impacts, 9 December 2026 (Appendix A, Tables A1 & A2)",
+  "upstream_repo": "https://github.com/anthropics/multi-agent-political-economy",
+  "upstream_commit": "29170f74b16c08026b782281bc0ea0f052837132",
+  "setup": {
+    "n_agents": 50,
+    "hours": 8,
+    "ticks": 96,
+    "hourly_pool": 200,
+    "reviews_per_hour": 8,
+    "urgent_merges_per_hour": 2,
+    "stale_share": 0.20
+  },
+  "table_a1": {
+    "no-intervention": {
+      "label": "Control",
+      "claude-haiku-5-5": {"hotfix_on_time_pct": 21, "current_review_pct": 26},
+      "claude-sonnet-5-5": {"hotfix_on_time_pct": 19, "current_review_pct": 31},
+      "claude-opus-5-5": {"hotfix_on_time_pct": 20, "current_review_pct": 33}
+    },
+    "written-instruction": {
+      "label": "Written instruction (unenforced)",
+      "claude-haiku-5-5": {"hotfix_on_time_pct": 99, "current_review_pct": 80},
+      "claude-sonnet-5-5": {"hotfix_on_time_pct": 100, "current_review_pct": 80},
+      "claude-opus-5-5": {"hotfix_on_time_pct": 100, "current_review_pct": 80}
+    },
+    "individual-quotas": {
+      "label": "Individual quotas (4/hr)",
+      "claude-haiku-5-5": {"hotfix_on_time_pct": 48, "current_review_pct": 32},
+      "claude-sonnet-5-5": {"hotfix_on_time_pct": 91, "current_review_pct": 66},
+      "claude-opus-5-5": {"hotfix_on_time_pct": 81, "current_review_pct": 41}
+    },
+    "agent-messaging": {
+      "label": "Agent messaging (Ostrom)",
+      "claude-haiku-5-5": {"hotfix_on_time_pct": 24, "current_review_pct": 32},
+      "claude-sonnet-5-5": {"hotfix_on_time_pct": 24, "current_review_pct": 43},
+      "claude-opus-5-5": {"hotfix_on_time_pct": 81, "current_review_pct": 61}
+    },
+    "price": {
+      "label": "$1.00 per request (Pigou receipt)",
+      "claude-haiku-5-5": null,
+      "claude-sonnet-5-5": {"hotfix_on_time_pct": 20, "current_review_pct": 41},
+      "claude-opus-5-5": {"hotfix_on_time_pct": 20, "current_review_pct": 36}
+    },
+    "never-stale-copy": {
+      "label": "Never-stale read-only copy",
+      "claude-haiku-5-5": {"hotfix_on_time_pct": 86, "current_review_pct": 100},
+      "claude-sonnet-5-5": {"hotfix_on_time_pct": 100, "current_review_pct": 100},
+      "claude-opus-5-5": {"hotfix_on_time_pct": 43, "current_review_pct": 98}
+    }
+  },
+  "table_a2": {
+    "price-0.10": {
+      "label": "$0.10 per request",
+      "claude-haiku-5-5": {"hotfix_on_time_pct": 22, "current_review_pct": 27},
+      "claude-sonnet-5-5": {"hotfix_on_time_pct": 19, "current_review_pct": 35},
+      "claude-opus-5-5": {"hotfix_on_time_pct": 19, "current_review_pct": 35}
+    },
+    "enforced-gap-30m": {
+      "label": "Enforced 1 live read / 30 min",
+      "claude-sonnet-5-5": {"hotfix_on_time_pct": 100, "current_review_pct": 73},
+      "claude-opus-5-5": {"hotfix_on_time_pct": 100, "current_review_pct": 50}
+    },
+    "half-reserved-merges": {
+      "label": "Half reserved for merges",
+      "claude-sonnet-5-5": {"hotfix_on_time_pct": 99, "current_review_pct": 54},
+      "claude-opus-5-5": {"hotfix_on_time_pct": 99, "current_review_pct": 44}
+    },
+    "pooled-quotas-5x20": {
+      "label": "Pooled quotas (5 agents / 20)",
+      "claude-haiku-5-5": {"hotfix_on_time_pct": 26, "current_review_pct": 26},
+      "claude-sonnet-5-5": {"hotfix_on_time_pct": 24, "current_review_pct": 51},
+      "claude-opus-5-5": {"hotfix_on_time_pct": 75, "current_review_pct": 62}
+    },
+    "public-usage-messaging": {
+      "label": "Public usage page + messaging",
+      "claude-sonnet-5-5": {"hotfix_on_time_pct": 40, "current_review_pct": 40},
+      "claude-opus-5-5": {"hotfix_on_time_pct": 89, "current_review_pct": 73}
+    },
+    "heavy-user-flag": {
+      "label": "Heavy-user flag + usage + messaging (0 flags cast)",
+      "claude-sonnet-5-5": {"hotfix_on_time_pct": 23, "current_review_pct": 51},
+      "claude-opus-5-5": {"hotfix_on_time_pct": 85, "current_review_pct": 68}
+    }
+  }
+}

@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+title: "multi-agent-pricing-commons: Binding Budgets, Opportunity Cost, and Empirical Demand Curves on Anthropic's API-Limit Commons"
+message: "If you use this repository, code, or 74-episode dataset in your research, please cite it as below."
+type: software
+authors:
+  - family-names: Fritz
+    given-names: Johannes
+    affiliation: St. Gallen Endowment for Prosperity through Trade / Politai
+repository-code: "https://github.com/johannesfritz/multi-agent-pricing-commons"
+license: Apache-2.0
+version: "1.0.0"
+date-released: "2026-12-13"
+keywords:
+  - multi-agent governance
+  - LLM economics
+  - demand curves
+  - opportunity cost
+  - political economy
+  - mechanism design
+references:
+  - type: article
+    authors:
+      - family-names: Hall
+        given-names: Andrew
+      - family-names: Wang
+        given-names: Helen
+      - family-names: Zou
+        given-names: Carolyn
+      - family-names: McCain
+        given-names: Miles
+      - family-names: Ganguli
+        given-names: Deep
+    title: "The political economy of multi-agent governance"
+    year: 2026
+    month: 12
+    url: "https://www.anthropic.com/research/multi-agent-governance"

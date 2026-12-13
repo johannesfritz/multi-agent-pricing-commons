@@ -1,0 +1,23 @@
+multi-agent-pricing-commons
+Copyright 2026 Johannes Fritz
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This companion research repository builds upon—without modifying—the upstream
+open-source simulation harness from Anthropic PBC:
+
+  Repository: https://github.com/anthropics/multi-agent-political-economy
+  Pinned commit: 29170f74b16c08026b782281bc0ea0f052837132
+  License: Apache License, Version 2.0
+  Copyright 2026 Anthropic PBC
+
+Upstream source code is NOT vendored into this repository; users fetch the
+unmodified pinned upstream commit via `scripts/fetch_upstream.sh` (following
+the same external-pinning convention used by Anthropic PBC for Free Systems
+lab's `swarm-cascades` repository at commit 60f6287).
+
+Reference benchmark numbers in `docs/hall-2026-reference.json` are digitised
+from:
+  Andrew Hall, Helen Wang, Carolyn Zou, Miles McCain, and Deep Ganguli,
+  "The political economy of multi-agent governance", Anthropic Societal
+  Impacts, 9 December 2026.
