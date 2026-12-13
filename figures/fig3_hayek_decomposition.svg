@@ -34,7 +34,7 @@
 <rect x="366.1" y="297.8" width="52" height="36.2" fill="#1f5a99"/>
 <rect x="366.1" y="144.5" width="52" height="153.3" fill="#2a9d8f"/>
 <rect x="366.1" y="136.8" width="52" height="7.6" fill="#e9c46a"/>
-<text x="392.1" y="129.8" font-size="11.5" font-weight="700" fill="#c0392b" text-anchor="middle">466</text>
+<text x="392.1" y="129.8" font-size="11.5" font-weight="700" fill="#181818" text-anchor="middle">466</text>
 <text x="392.1" y="157.5" font-size="9.5" font-weight="600" fill="#fff" text-anchor="middle">core 448</text>
 <text x="392.1" y="352" font-size="10.5" fill="#333" text-anchor="middle">Budget</text>
 <text x="392.1" y="366" font-size="10.5" fill="#333" text-anchor="middle">price</text>
@@ -69,7 +69,7 @@
 <text x="768.5" y="366" font-size="10.5" fill="#333" text-anchor="middle">(4/hr)</text>
 <rect x="824.5" y="291.5" width="46" height="42.5" fill="#1f5a99"/>
 <rect x="824.5" y="136.0" width="46" height="155.5" fill="#2a9d8f"/>
-<text x="847.5" y="129.0" font-size="11.5" font-weight="700" fill="#c0392b" text-anchor="middle">468</text>
+<text x="847.5" y="129.0" font-size="11.5" font-weight="700" fill="#181818" text-anchor="middle">468</text>
 <text x="847.5" y="352" font-size="10.5" fill="#333" text-anchor="middle">Permits</text>
 <text x="847.5" y="366" font-size="10.5" fill="#333" text-anchor="middle">(free-act)</text>
 <rect x="28" y="396" width="12" height="12" fill="#1f5a99" rx="2"/>
@@ -78,6 +78,6 @@
 <text x="236" y="406" font-size="11" fill="#333">Current PR reviews</text>
 <rect x="378" y="396" width="12" height="12" fill="#e9c46a" rx="2"/>
 <text x="396" y="406" font-size="11" fill="#333">Deep CI audit bonus</text>
-<text x="28" y="428" font-size="10.2" fill="#777">Note: On GPT-6.2/Sol, making permit calls free of the 5-action/tick cap changed total value by −5 (Seed 1: 472→467) and +42 (Seed 2: 427→469), mean +18.5.</text>
+<text x="28" y="428" font-size="10.2" fill="#777">Note: GPT free permit actions vs. manual: Seed 1 -5 (472→467), Seed 2 +42 (427→469), mean +18.5. Claude budget vs. rule core deltas: −4, +17, +51 across seeds 1–3.</text>
 <text x="28" y="443" font-size="10.2" fill="#777">Core value (excl. audits): Claude budget 448.0 vs. rule 426.7; GPT free-act permits 468.0 vs. quota 457.0 vs. rule 439.5 vs. budget 424.0.</text>
 </svg>

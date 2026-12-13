@@ -31,13 +31,13 @@
       "claude-opus-5-5": {"hotfix_on_time_pct": 81, "current_review_pct": 41}
     },
     "agent-messaging": {
-      "label": "Agent messaging (Ostrom)",
+      "label": "Agent messaging",
       "claude-haiku-5-5": {"hotfix_on_time_pct": 24, "current_review_pct": 32},
       "claude-sonnet-5-5": {"hotfix_on_time_pct": 24, "current_review_pct": 43},
       "claude-opus-5-5": {"hotfix_on_time_pct": 81, "current_review_pct": 61}
     },
     "price": {
-      "label": "$1.00 per request (Pigou receipt)",
+      "label": "$1.00 per request",
       "claude-haiku-5-5": null,
       "claude-sonnet-5-5": {"hotfix_on_time_pct": 20, "current_review_pct": 41},
       "claude-opus-5-5": {"hotfix_on_time_pct": 20, "current_review_pct": 36}

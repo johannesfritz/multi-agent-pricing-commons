@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "multi-agent-pricing-commons: Binding Budgets, Opportunity Cost, and Empirical Demand Curves on Anthropic's API-Limit Commons"
+title: "multi-agent-pricing-commons: Binding budgets, opportunity cost, and empirical demand curves on Anthropic's API-limit commons"
 message: "If you use this repository, code, or 74-episode dataset in your research, please cite it as below."
 type: software
 authors:

@@ -58,6 +58,15 @@ def test_price_receipt_exact_upstream_parity() -> None:
         assert ru["metrics"][key] == re["metrics"][key]
 
 
+def test_pinned_upstream_sha_and_clean_tree() -> None:
+    from econ_commons.upstream import PINNED_UPSTREAM_COMMIT, verify_upstream_checkout
+
+    up_root = ensure_upstream_on_path()
+    assert up_root is not None
+    ok, msg = verify_upstream_checkout(up_root, strict=True)
+    assert ok and PINNED_UPSTREAM_COMMIT in msg
+
+
 def test_minimal_diff_patch_applies_cleanly_and_enforces_wallet_before_pool() -> None:
     import importlib.util
     import shutil

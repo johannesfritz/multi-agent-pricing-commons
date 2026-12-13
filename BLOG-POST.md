@@ -1,40 +1,61 @@
-# AI agents respond to prices when spending has consequences
+# AI agents respond to prices
 
-### An experimental extension of Anthropic's research on multi-agent governance
+### First experiments with the price mechanism as a means of coordinating artificial intelligence.
 
 *13 December 2026, Johannes Fritz — published on [Politai](https://thepolitai.substack.com/)*
 
-> Four days ago, Anthropic found that charging AI agents a dollar per API call did little to protect urgent software fixes. I reproduced that result with Anthropic and OpenAI models, then gave agents an enforceable credit allowance and competing uses for it.
->
-> Both models changed how they spent. Neither reliably protected urgent work.
->
-> Existing models respond strongly to budget-constrained prices without extra training—though whether they optimise forward-lookingly, and when pricing improves welfare, remain open questions.
+AI agents respond to prices when the resources at their disposal are scarce. In a series of small experiments this weekend, I found that both Anthropic’s Claude and OpenAI’s GPT economise on the use of a service as its price rises. Neither required additional training. This is encouraging for those of us interested in using economic institutions to coordinate the work of AI agents. Whether the resulting allocation of resources is any good is a separate matter, and my first results here are decidedly mixed.
+
+Ever since my agent army overran me in October, I have been tinkering with an internal economy for my AI agents. Direct communication between agents within a session had allowed me to build a hierarchy with team leads overseeing several workers each. Within two weeks, the organisation I had built to economise on my time consumed practically all of it.
+
+My interest in the price mechanism stems from the information requirements of running such a hierarchy. An agent working on a software problem can commission an independent review, consult a more capable model or spend another hour investigating an alternative solution. Each of these activities consumes resources that other agents working on other projects could use productively. The agent working on the problem has considerably better information than I do about the likely return to that additional effort. I have a better idea of the relative importance of the projects.
+
+Economists have spent the better part of a century discussing how to organise economic activity when the information required to allocate resources efficiently is dispersed across the economy. With AI agents now able to communicate, contract work out to one another and monitor its execution, some of that literature has become quite practical for my day job.
+
+## Introducing scarcity
+
+On 9 December, Andrew Hall and colleagues at Anthropic published a study on the political economy of multi-agent governance. Working with teams of up to thousands of agents, Anthropic has encountered several familiar problems of human organisation. Its agents deplete shared resources, duplicate work, reinforce each other’s misjudgements and accumulate rules at a remarkable rate. The researchers reproduced these problems experimentally and tested institutional remedies drawn from the political economy literature.
+
+One of their findings has direct implications for my little economy. Explicit instructions generally worked well. Economic incentives had considerably less success. The authors entertain the possibility that the incentives to which agents respond are largely determined during model training. This would give the people developing the models considerable influence over the economic institutions available to those of us employing them.
+
+I had some doubts about the design of the pricing experiment. Anthropic’s agents shared a limited number of hourly requests to GitHub, a platform for software development. They could use these requests to review the latest version of a piece of software or to introduce urgent corrections. For reviews, a free, occasionally outdated copy was also available. The agents collectively exhausted their hourly allowance so quickly that most urgent corrections went unattended. Charging their teams a dollar per request did little to improve matters.
+
+As Google DeepMind’s Sasha Vezhnevets observed the following day, the agents faced no budget constraint on their dollar expenditure. An additional dollar spent on GitHub left them just as well placed to finance any other activity. Anthropic’s authors themselves acknowledge that the agents had little information about what the money meant to their teams.
+
+## A demand curve for artificial intelligence
+
+Thanks to Anthropic releasing its experimental code, I could reproduce and extend the experiment over the weekend. I first replicated their finding on urgent corrections with both Claude and GPT. I then gave each team a budget of eight credits for the working day and varied the price of accessing GitHub.
+
+Both models produced remarkably similar demand curves. When access was free, the agents obtained the latest version of the software roughly 60 times during the simulation. At two credits per request, that number fell to 18 for both models. At eight credits, the agents practically stopped purchasing the service.
+
+Some of this decline follows mechanically from the budget constraint. To gauge how much, I simulated agents that always requested the latest version of the software, subject to the same resource constraints. The grey bars in Figure 1 show the result. At two credits per request, for example, this simple strategy obtained the latest version 31 times. Claude and GPT each obtained it 18 times.
+
+![Served live GitHub reads versus mechanical always-live grey bars](figures/fig1_blog_demand_curve.png)
+
+*Figure 1. Served live GitHub reads by AI agents facing an 8-credit daily budget at different prices, versus the always-live mechanical strategy (grey bars). For the two-panel technical version including value per served call and the always-copy baseline, see [`figures/fig1_llm_demand_curve.png`](figures/fig1_llm_demand_curve.png).*
+
+A second experiment comes closer to the allocation problem I face in my own work. I gave agents the option of commissioning an additional quality check on the software. In one version of the experiment, they had a separate allowance for that purpose. In the other, they had to finance the quality check from the same budget they used to purchase up-to-date information.
+
+Even when their remaining budget permitted the purchase, Claude’s propensity to request the latest version fell from 63% to 50% and GPT’s from 72% to 55%. The two arrangements also differed in the total resources available and in how I described the task. I would therefore hesitate to infer how well either model anticipates its future needs. For my purposes, the encouraging finding is how readily both models adjust their behaviour to changes in the economic arrangements under which they operate.
+
+## What should an AI economy produce?
+
+My experiments also provided ample evidence of the merits of central planning. Anthropic’s researchers knew that reserving access to GitHub for urgent corrections and conducting routine reviews on the free copy would produce a very good result. They instructed their agents accordingly and got all urgent corrections through on time. Under some of my budget arrangements, agents missed more than half of them.
+
+The attraction of decentralising allocation decisions grows as my ability to prescribe the appropriate course of action diminishes. In a further experiment, I varied the urgency of assignments during the working day and gave individual agents information about the importance of their work that was unavailable to the central planner. I had expected the price mechanism to come into its own under these circumstances.
+
+The results were mixed. I scored the agents on their ability to complete urgent corrections on time and review up-to-date software, giving greater weight to more important assignments. Under the price mechanism, Claude scored about 5% higher than under the written rule. GPT scored about 4% lower. My hypothesis that decentralised allocation would consistently outperform central instructions failed its pre-specified test.
+
+In my last post, I argued that the St. Gallen Endowment’s competitive advantage in applying AI rests largely on our capacity to check its work. That same capacity matters for the design of an internal economy. If I remunerate agents for identifying changes in trade policy, I have given them a considerable incentive to discover marginal policy changes, split related initiatives into separate entries and concentrate on governments that publish frequently in easily accessible formats. Our users would have good reason to object to all three.
+
+Competition among agents for assignments and resources requires some precision about what constitutes a valuable contribution to the organisation. In our line of work, discovering a previously overlooked subsidy programme in a poorly documented economy may contribute considerably more to the quality of our information than documenting another hundred routine adjustments to import duties. Someone has to express those preferences in the remuneration agents receive for their work.
+
+I have started testing some of these arrangements on actual software development projects, where the quality of the output lends itself more readily to independent verification. I am particularly interested in how much responsibility for allocating resources I can devolve to agents while retaining control over what the organisation collectively produces.
+
+My motivation for starting this blog in January was to explore the institutions we would need to reap the benefits of working with large numbers of AI agents. These first experiments give me some confidence that we can already draw on a considerably wider range of economic institutions than I see employed in practice. How much more productive we can make existing models by improving the organisation of their work strikes me as an important and largely unanswered question.
+
+Just over a year ago, I first contemplated the idea for this blog as I concluded my History of Economic Thought lecture. I am delighted to find that so much of what I taught has become immediately useful.
 
 ---
 
-Andrew Hall and colleagues at Anthropic deserve credit for grounding [multi-agent governance](https://www.anthropic.com/research/multi-agent-governance) in telemetry, releasing their code, and noting clear caveats: their pricing tests were "more limited", agents "lacked information about what the money meant to their teams", and their winning rule required knowing the optimal policy. Still, their conclusion poses a pivotal question: if incentives are mostly set in training, fixing collective failures becomes *"a question for model developers as much as for the people who set the rules under which agents operate."*
-
-In *Rule proliferation*, charging three of nine daily actions to add a rule—crowding out warehouse orders—was one of their most effective anti-bloat levers on Sonnet and Opus. Where a cost forced a trade-off, Claude responded.
-
-In the shared-API world, `$1.00` forced no mechanical trade-off. Agents were told their lead saw the bill—and Anthropic's Sonnet current reviews rose from 31% to 41%—yet `apilimit.py` (lines 955–972) only increments a counter and prints a receipt, with no cap, carry-over, or competing purchase. Leaving their simulator unchanged, I extended it via a subclass and reproduced that flat hotfix baseline on Claude Sonnet 5.5 (23% vs. 23% control, three seeds) and OpenAI GPT-6.2/Sol (26% vs. 25%, two seeds).
-
-Agents review pull requests using either a live GitHub call (accurate, draining a shared pool) or a free cached copy (occasionally stale); weighted value scores timely urgent merges plus accurate reviews. Across 74 error-free runs (three Claude seeds, two GPT seeds per arm), two paired ablations tracked live-read attempts while the wallet remained eligible:
-
-- **Hourly versus upfront daily wallet:** Under an expiring four-credit hourly cap, Claude's eligible live-read share was 98% (value 79). Eight credits upfront cut that share to 31% and lifted value to 151—though timely urgent fixes fell from 75% to 61%.
-- **Separate versus shared audit wallet:** Funding a two-credit deep CI audit from the *same* API wallet rather than a *separate* allowance cut eligible live reads by **13 percentage points** on Claude (63% to 50%) and **17 points** on GPT (72% to 55%) across all five paired seeds. (Logged attempts include retries after pool exhaustion, and arms differed in audit credits and wording—showing sharp behavioural sensitivity rather than isolating forward-looking optimisation.)
-
-![Live-read attempts under daily and shared budgets](figures/fig2_opportunity_cost.png)
-
-Next, I swept that daily-wallet price across **0, 1, 2, 4, and 8 credits** against two baselines: all affordable calls including merges (80 to 10) and an always-live reader (56, 56, 31, 16, 8.7). Served live reads fell monotonically on every seed—well below mechanical limits—for Claude (60, 35, 18, 3.7, 0) and GPT (59.5, 36, 18, 6, 0.5). Value per served call rose from 1.09 to 14.25 (Claude) and 1.04 to 12.39 (GPT), though free copy reads lift that ratio too: a fixed always-copy policy reaches 13.9 at eight credits.
-
-![Served live reads versus mechanical baselines](figures/fig1_llm_demand_curve.png)
-
-Two December papers reinforce this institutional view. DeepMind ([arXiv:2612.07908](https://arxiv.org/abs/2612.07908), Paglieri et al.) showed agents police fraudulent proofs with juries and expulsion, though random juries fail under capture. Reusens et al. ([arXiv:2612.11150](https://arxiv.org/abs/2612.11150)) found flat or irregular demand among simulated AI consumers; one plausible hypothesis is that unbudgeted prices lack binding opportunity costs.
-
-Changing behaviour does not guarantee welfare. Selected one-credit daily wallets missed **36–56%** of urgent fixes on Claude and **49–68%** on GPT (above 75% at eight credits), where written rules hit 100% (tested on GPT under shifting urgency)—plausibly reflecting under-reserving and pool congestion. Our pre-registered shifting-urgency hypothesis also failed its strict benchmark: pricing beat rules on Claude core value, not on every metric or on GPT.
-
-These small-seed, two-hour runs cannot prove production viability. Alongside *Economy of Minds* ([arXiv:2606.02859](https://arxiv.org/abs/2606.02859), Qi et al.), I am testing a pre-registered live field trial on real software work. Inspired by Martin Weitzman—hard rules for steep safety cliffs, budget-constrained prices for continuous trade-offs—this leaves a deeper question: **what determines the efficient boundary between hierarchy and markets inside an organisation of AI agents?**
-
----
-
-*Read on [Politai](https://thepolitai.substack.com/). Full code, verified patch, 74 logs, protocol (incl. failed hypothesis), extended results, and manifest hash live in this repository ([README.md](README.md), [docs/PROTOCOL.md](docs/PROTOCOL.md), [docs/EXTENDED-RESULTS.md](docs/EXTENDED-RESULTS.md)). Earlier Politai essays: [I Am an Army Now](https://thepolitai.substack.com/p/i-am-an-army-now-and-it-overran-me), [Reorganising the Shop Floor](https://thepolitai.substack.com/p/reorganising-the-shop-floor), [It Takes a Village](https://thepolitai.substack.com/p/it-takes-a-village-to-reap-the-full).*
+The [experimental code](src/econ_commons/world.py), [results](docs/EXTENDED-RESULTS.md) and [research protocol](docs/PROTOCOL.md) provide the technical details, including the [limitations of the experiments](docs/EXTENDED-RESULTS.md#4-limitations--methodological-caveats) and the [hypothesis that failed my pre-specified test](docs/PROTOCOL.md#1-experiment-i--pre-specified-hypotheses--outcome-ledger).

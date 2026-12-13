@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 434" width="900" height="434" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background: #ffffff;">
 <rect width="900" height="434" fill="#ffffff"/>
 <rect x="28" y="18" width="48" height="4" fill="#c0392b"/>
-<text x="28" y="46" font-size="18.5" font-weight="700" fill="#181818">Live-read attempts while wallet-eligible fall under daily &amp; shared budgets</text>
-<text x="28" y="68" font-size="12" fill="#555555">Live-read attempt share while wallet-eligible (%, unweighted mean of episode shares + min–max; Claude n=3, GPT n=2)</text>
+<text x="28" y="46" font-size="18.5" font-weight="700" fill="#181818">Live-read share while wallet-eligible falls under daily &amp; shared budgets</text>
+<text x="28" y="68" font-size="12" fill="#555555">Share of wallet-eligible read attempts choosing live GitHub (%, unweighted mean of episode shares + seed min–max; Claude 3 seeds, GPT 2 seeds)</text>
 <line x1="74" y1="324.0" x2="859" y2="324.0" stroke="#cccccc" stroke-width="1"/>
 <text x="64" y="328.0" font-size="11" fill="#666" text-anchor="end">0%</text>
 <line x1="74" y1="271.5" x2="859" y2="271.5" stroke="#ebebeb" stroke-width="1"/>
@@ -57,6 +57,6 @@
 <text x="48" y="394" font-size="11" fill="#222">Solid bars: Claude Sonnet 5.5 (3 seeds)</text>
 <rect x="290" y="384" width="14" height="12" fill="#1f5a99" opacity="0.38" stroke="#1f5a99" stroke-width="1.5" rx="2"/>
 <text x="310" y="394" font-size="11" fill="#222">Light bars: OpenAI GPT-6.2/Sol (2 seeds)</text>
-<text x="28" y="414" font-size="10.2" fill="#777">Note: Metric counts all wallet-eligible read attempts, incl. attempts after shared-pool exhaustion. Separate vs. shared also differ in total credits &amp; prompt wording.</text>
+<text x="28" y="414" font-size="10.2" fill="#777">Caveat: Denominator drives the drop (eligible live-attempt counts did not fall); eligibility windows, total credits &amp; wording also differ across arms.</text>
 <text x="28" y="428" font-size="10.2" fill="#777">Upstream $1.00 receipt timely urgent fixes: 23.3% Claude / 26.3% GPT vs. control 23.3% / 25.0%. Expiring hourly cap still reduced served reads (60.0 → 47.7).</text>
 </svg>

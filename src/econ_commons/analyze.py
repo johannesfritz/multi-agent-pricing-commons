@@ -337,9 +337,130 @@ def rebuild_figures(
 
     written: list[Path] = []
     written.append(_make_fig1_demand_curve(by, mech, fig_dir))
+    written.append(_make_fig1_blog_demand_curve(by, mech, fig_dir))
     written.append(_make_fig2_opportunity_cost(by, fig_dir))
     written.append(_make_fig3_hayek_decomposition(by, fig_dir))
     return written
+
+
+def _make_fig1_blog_demand_curve(
+    by: dict[tuple[str, str], list[dict[str, Any]]],
+    mech: dict[str, list[float]],
+    fig_dir: Path,
+) -> Path:
+    """Single-panel, plain-language demand curve with grey bars for the always-live mechanical baseline."""
+    w, h = 760, 440
+    out = _svg_header(
+        w,
+        h,
+        "AI agents economise as the price of live GitHub access rises",
+        "Served live GitHub reads per 2-hour simulation (8-credit daily budget per team; mean + seed min–max)",
+    )
+    prices = DEMAND_PRICES
+    conds = DEMAND_CONDITIONS
+    mech_live_reads = mech["always_live_reads"]
+
+    px0, py0, pw, ph = 82, 108, 630, 232
+
+    def _x(idx: int) -> float:
+        return px0 + (idx + 0.5) * (pw / len(prices))
+
+    # Y-axis grid & labels
+    for yv in (0, 15, 30, 45, 60, 75):
+        yy = py0 + ph - (yv / 75.0) * ph
+        out.append(
+            f'<line x1="{px0}" y1="{yy:.1f}" x2="{px0+pw}" y2="{yy:.1f}" '
+            f'stroke="{"#cccccc" if yv == 0 else "#ebebeb"}" stroke-width="1"/>'
+        )
+        out.append(f'<text x="{px0-12}" y="{yy+4:.1f}" font-size="11.5" fill="#666" text-anchor="end">{yv}</text>')
+    out.append(
+        f'<text x="24" y="{py0 + ph / 2:.1f}" font-size="11.5" fill="#555" text-anchor="middle" '
+        f'transform="rotate(-90 24 {py0 + ph / 2:.1f})">Served live GitHub reads</text>'
+    )
+
+    # X-axis labels
+    for i, p in enumerate(prices):
+        xx = _x(i)
+        lbl = "Free (0 cr)" if p == 0 else ("1 cr" if p == 1 else f"{p} cr")
+        out.append(f'<text x="{xx:.1f}" y="{py0+ph+22}" font-size="11.5" fill="#333" text-anchor="middle">{lbl}</text>')
+    out.append(
+        f'<text x="{px0+pw/2:.1f}" y="{py0+ph+44}" font-size="11.5" fill="#555" text-anchor="middle">'
+        "Price per GitHub request (categorical price levels)</text>"
+    )
+
+    # Grey bars: mechanical always-live strategy
+    bar_w = 56
+    for i, v in enumerate(mech_live_reads):
+        cx = _x(i)
+        by_top = py0 + ph - (min(75.0, v) / 75.0) * ph
+        bh_bar = (py0 + ph) - by_top
+        out.append(
+            f'<rect x="{cx - bar_w / 2:.1f}" y="{by_top:.1f}" width="{bar_w}" height="{bh_bar:.1f}" '
+            'fill="#d6dbe0" stroke="#aeb6bf" stroke-width="1" rx="3"/>'
+        )
+        v_r = round_half_up(v, 1)
+        v_lbl = f"{v_r:.1f}" if v_r != int(v_r) else f"{int(v_r)}"
+        lbl_y = by_top - 7.0 if i > 0 else by_top + 16.0
+        out.append(
+            f'<text x="{cx:.1f}" y="{lbl_y:.1f}" font-size="10.5" font-weight="600" fill="#5c646c" '
+            f'text-anchor="middle">{v_lbl}</text>'
+        )
+
+    # Claude & GPT curves
+    series_cfg = [
+        ("claude-sonnet-5-5", "#1f5a99", -8.0),
+        ("gpt-6.2-sol", "#c0392b", 8.0),
+    ]
+    for model, color, x_jit in series_cfg:
+        pts: list[tuple[float, float, float, float, float]] = []
+        for i, cond in enumerate(conds):
+            grp = by.get((model, cond), [])
+            if not grp:
+                continue
+            m, lo, hi = metric_stats(grp, "econ_served_live_reads")
+            pts.append((_x(i) + x_jit, py0 + ph - (min(75.0, m) / 75.0) * ph, m, lo, hi))
+        if not pts:
+            continue
+        poly = " ".join(f"{x:.1f},{y:.1f}" for x, y, _, _, _ in pts)
+        dash = ' stroke-dasharray="6,3"' if model == "gpt-6.2-sol" else ""
+        out.append(f'<polyline fill="none" stroke="{color}" stroke-width="2.8"{dash} points="{poly}"/>')
+        for idx_pt, (x, y, val, lo, hi) in enumerate(pts):
+            y_hi_px = py0 + ph - (min(75.0, hi) / 75.0) * ph
+            y_lo_px = py0 + ph - (min(75.0, lo) / 75.0) * ph
+            if hi > lo:
+                out.append(f'<line x1="{x:.1f}" y1="{y_hi_px:.1f}" x2="{x:.1f}" y2="{y_lo_px:.1f}" stroke="{color}" stroke-width="1.5" opacity="0.7"/>')
+                out.append(f'<line x1="{x-3.5:.1f}" y1="{y_hi_px:.1f}" x2="{x+3.5:.1f}" y2="{y_hi_px:.1f}" stroke="{color}" stroke-width="1.3" opacity="0.7"/>')
+                out.append(f'<line x1="{x-3.5:.1f}" y1="{y_lo_px:.1f}" x2="{x+3.5:.1f}" y2="{y_lo_px:.1f}" stroke="{color}" stroke-width="1.3" opacity="0.7"/>')
+            out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5.0" fill="{color}" stroke="#ffffff" stroke-width="1.5"/>')
+            val_r = round_half_up(val, 1)
+            lbl = f"{val_r:.1f}" if val_r != int(val_r) else f"{int(val_r)}"
+            if model == "claude-sonnet-5-5":
+                x_lbl = x - (14 if idx_pt in (1, 2, 3, 4) else 4)
+                y_lbl = (y_hi_px - 8.0) if idx_pt == 0 else (y - 9.0 if idx_pt == 4 else y + 4.0)
+            else:
+                x_lbl = x + (14 if idx_pt in (1, 2, 3, 4) else 4)
+                y_lbl = (y_hi_px - 8.0) if idx_pt == 0 else (y - 9.0 if idx_pt == 4 else y + 4.0)
+            out.append(
+                f'<text x="{x_lbl:.1f}" y="{y_lbl:.1f}" font-size="10.5" font-weight="700" fill="{color}" '
+                f'stroke="#ffffff" stroke-width="3" paint-order="stroke" text-anchor="middle">{lbl}</text>'
+            )
+
+    # Legend & footer
+    out.append('<rect x="28" y="394" width="16" height="12" fill="#d6dbe0" stroke="#aeb6bf" stroke-width="1" rx="2"/>')
+    out.append('<text x="50" y="404" font-size="11" fill="#333">Always-live mechanical strategy</text>')
+    out.append('<line x1="252" y1="400" x2="272" y2="400" stroke="#1f5a99" stroke-width="2.8"/>')
+    out.append('<text x="278" y="404" font-size="11" fill="#222">Claude Sonnet 5.5 (3 seeds)</text>')
+    out.append('<line x1="466" y1="400" x2="486" y2="400" stroke="#c0392b" stroke-width="2.8" stroke-dasharray="6,3"/>')
+    out.append('<text x="492" y="404" font-size="11" fill="#222">OpenAI GPT-6.2/Sol (2 seeds)</text>')
+    out.append(
+        '<text x="28" y="426" font-size="10.2" fill="#777">'
+        "All GitHub calls (reviews and urgent merges) are charged at the listed price; shared pool capped at 40 calls/hr (80/episode). Error bars show seed min–max.</text>"
+    )
+    out.append("</svg>")
+    path = fig_dir / "fig1_blog_demand_curve.svg"
+    path.write_text("\n".join(out) + "\n", encoding="utf-8")
+    _maybe_export_png(path)
+    return path
 
 
 def _make_fig1_demand_curve(
@@ -477,7 +598,12 @@ def _make_fig1_demand_curve(
     out.append('<text x="644" y="412" font-size="11" fill="#16805c">Always-copy baseline (Panel B)</text>')
     out.append('<line x1="28" y1="432" x2="46" y2="432" stroke="#b0b8c1" stroke-width="1.8" stroke-dasharray="3,4"/>')
     out.append('<text x="52" y="436" font-size="10.5" fill="#666">Dotted line (Panel A) = max affordable API calls incl. merges (8 cr/team daily wallet). Error bars show min–max across seeds.</text>')
-    out.append('<text x="28" y="456" font-size="10.5" fill="#777">Note: Panel B ratio includes value earned from free copy reads; fixed always-copy reaches 13.9 val/call at 8 cr (total value 138.7).</text>')
+    copy_end_vpc = round_half_up(mech_copy_vpc[-1], 1)
+    copy_end_val = round_half_up(mech["always_copy_total_value"][-1], 1)
+    out.append(
+        '<text x="28" y="456" font-size="10.5" fill="#777">'
+        f"Note: Panel B ratio includes value earned from free copy reads; fixed always-copy reaches {copy_end_vpc:.1f} val/call at 8 cr (total value {copy_end_val:.1f}).</text>"
+    )
     out.append("</svg>")
     path = fig_dir / "fig1_llm_demand_curve.svg"
     path.write_text("\n".join(out) + "\n", encoding="utf-8")
@@ -490,8 +616,8 @@ def _make_fig2_opportunity_cost(by: dict[tuple[str, str], list[dict[str, Any]]],
     out = _svg_header(
         w,
         h,
-        "Live-read attempts while wallet-eligible fall under daily &amp; shared budgets",
-        "Live-read attempt share while wallet-eligible (%, unweighted mean of episode shares + min–max; Claude n=3, GPT n=2)",
+        "Live-read share while wallet-eligible falls under daily &amp; shared budgets",
+        "Share of wallet-eligible read attempts choosing live GitHub (%, unweighted mean of episode shares + seed min–max; Claude 3 seeds, GPT 2 seeds)",
     )
     bars = [
         ("price-hourly-budget", "Expiring hourly cap\n(4 cr/hr, resets)", "#b03a2e"),
@@ -558,8 +684,21 @@ def _make_fig2_opportunity_cost(by: dict[tuple[str, str], list[dict[str, Any]]],
     out.append('<text x="48" y="394" font-size="11" fill="#222">Solid bars: Claude Sonnet 5.5 (3 seeds)</text>')
     out.append('<rect x="290" y="384" width="14" height="12" fill="#1f5a99" opacity="0.38" stroke="#1f5a99" stroke-width="1.5" rx="2"/>')
     out.append('<text x="310" y="394" font-size="11" fill="#222">Light bars: OpenAI GPT-6.2/Sol (2 seeds)</text>')
-    out.append('<text x="28" y="414" font-size="10.2" fill="#777">Note: Metric counts all wallet-eligible read attempts, incl. attempts after shared-pool exhaustion. Separate vs. shared also differ in total credits &amp; prompt wording.</text>')
-    out.append('<text x="28" y="428" font-size="10.2" fill="#777">Upstream $1.00 receipt timely urgent fixes: 23.3% Claude / 26.3% GPT vs. control 23.3% / 25.0%. Expiring hourly cap still reduced served reads (60.0 → 47.7).</text>')
+    c_ctl_hf = round_half_up(metric_stats(by.get(("claude-sonnet-5-5", "no-intervention"), []), "hotfix_share_on_time")[0] * 100.0, 1)
+    c_prc_hf = round_half_up(metric_stats(by.get(("claude-sonnet-5-5", "price"), []), "hotfix_share_on_time")[0] * 100.0, 1)
+    g_ctl_hf = round_half_up(metric_stats(by.get(("gpt-6.2-sol", "no-intervention"), []), "hotfix_share_on_time")[0] * 100.0, 1)
+    g_prc_hf = round_half_up(metric_stats(by.get(("gpt-6.2-sol", "price"), []), "hotfix_share_on_time")[0] * 100.0, 1)
+    c_ctl_sr = round_half_up(metric_stats(by.get(("claude-sonnet-5-5", "no-intervention"), []), "econ_served_live_reads")[0], 1)
+    c_hr_sr = round_half_up(metric_stats(by.get(("claude-sonnet-5-5", "price-hourly-budget"), []), "econ_served_live_reads")[0], 1)
+    out.append(
+        '<text x="28" y="414" font-size="10.2" fill="#777">'
+        "Caveat: Denominator drives the drop (eligible live-attempt counts did not fall); eligibility windows, total credits &amp; wording also differ across arms.</text>"
+    )
+    out.append(
+        '<text x="28" y="428" font-size="10.2" fill="#777">'
+        f"Upstream $1.00 receipt timely urgent fixes: {c_prc_hf:.1f}% Claude / {g_prc_hf:.1f}% GPT vs. control {c_ctl_hf:.1f}% / {g_ctl_hf:.1f}%. "
+        f"Expiring hourly cap still reduced served reads ({c_ctl_sr:.1f} → {c_hr_sr:.1f}).</text>"
+    )
     out.append("</svg>")
     path = fig_dir / "fig2_opportunity_cost.svg"
     path.write_text("\n".join(out) + "\n", encoding="utf-8")
@@ -635,8 +774,7 @@ def _make_fig3_hayek_decomposition(by: dict[tuple[str, str], list[dict[str, Any]
             out.append(f'<rect x="{x:.1f}" y="{y_base - h_urg - h_rev:.1f}" width="{bar_w}" height="{h_rev:.1f}" fill="#2a9d8f"/>')
             if h_aud > 1:
                 out.append(f'<rect x="{x:.1f}" y="{y_base - h_urg - h_rev - h_aud:.1f}" width="{bar_w}" height="{h_aud:.1f}" fill="#e9c46a"/>')
-            is_top = tot > 0 and abs(tot - top_tot) < 1e-6
-            out.append(f'<text x="{cx:.1f}" y="{y_base - h_urg - h_rev - h_aud - 7:.1f}" font-size="11.5" font-weight="700" fill="{"#c0392b" if is_top else "#181818"}" text-anchor="middle">{round_half_up(tot, 0):.0f}</text>')
+            out.append(f'<text x="{cx:.1f}" y="{y_base - h_urg - h_rev - h_aud - 7:.1f}" font-size="11.5" font-weight="700" fill="#181818" text-anchor="middle">{round_half_up(tot, 0):.0f}</text>')
             if aud_bonus > 1:
                 out.append(f'<text x="{cx:.1f}" y="{y_base - h_urg - h_rev + 13:.1f}" font-size="9.5" font-weight="600" fill="#fff" text-anchor="middle">core {round_half_up(urg+rev, 0):.0f}</text>')
             for li, line in enumerate(lbl.split("\n")):
@@ -649,8 +787,30 @@ def _make_fig3_hayek_decomposition(by: dict[tuple[str, str], list[dict[str, Any]
     ):
         out.append(f'<rect x="{lx}" y="396" width="12" height="12" fill="{col}" rx="2"/>')
         out.append(f'<text x="{lx+18}" y="406" font-size="11" fill="#333">{txt}</text>')
-    out.append('<text x="28" y="428" font-size="10.2" fill="#777">Note: On GPT-6.2/Sol, making permit calls free of the 5-action/tick cap changed total value by −5 (Seed 1: 472→467) and +42 (Seed 2: 427→469), mean +18.5.</text>')
-    out.append('<text x="28" y="443" font-size="10.2" fill="#777">Core value (excl. audits): Claude budget 448.0 vs. rule 426.7; GPT free-act permits 468.0 vs. quota 457.0 vs. rule 439.5 vs. budget 424.0.</text>')
+    def _core_mean(model: str, cond: str) -> float:
+        grp = by.get((model, cond), [])
+        return metric_stats(grp, "econ_urgent_on_time_weighted_value")[0] + metric_stats(grp, "econ_current_review_weighted_value")[0]
+
+    g_man = {int(e["seed"]): float(e["metrics"]["econ_total_weighted_value"]) for e in by.get(("gpt-6.2-sol", "hayek-tradable-permits"), [])}
+    g_ztx = {int(e["seed"]): float(e["metrics"]["econ_total_weighted_value"]) for e in by.get(("gpt-6.2-sol", "hayek-tradable-permits-zero-tx"), [])}
+    s1_d = g_ztx.get(9101, 0.0) - g_man.get(9101, 0.0)
+    s2_d = g_ztx.get(9102, 0.0) - g_man.get(9102, 0.0)
+    mean_d = (s1_d + s2_d) / 2.0
+    out.append(
+        '<text x="28" y="428" font-size="10.2" fill="#777">'
+        f"Note: GPT free permit actions vs. manual: Seed 1 {s1_d:+.0f} ({g_man.get(9101,0):.0f}→{g_ztx.get(9101,0):.0f}), "
+        f"Seed 2 {s2_d:+.0f} ({g_man.get(9102,0):.0f}→{g_ztx.get(9102,0):.0f}), mean {mean_d:+.1f}. "
+        "Claude budget vs. rule core deltas: −4, +17, +51 across seeds 1–3.</text>"
+    )
+    out.append(
+        '<text x="28" y="443" font-size="10.2" fill="#777">'
+        f"Core value (excl. audits): Claude budget {round_half_up(_core_mean('claude-sonnet-5-5', 'hayek-budget-price'), 1):.1f} "
+        f"vs. rule {round_half_up(_core_mean('claude-sonnet-5-5', 'hayek-instruction'), 1):.1f}; "
+        f"GPT free-act permits {round_half_up(_core_mean('gpt-6.2-sol', 'hayek-tradable-permits-zero-tx'), 1):.1f} "
+        f"vs. quota {round_half_up(_core_mean('gpt-6.2-sol', 'hayek-quota'), 1):.1f} "
+        f"vs. rule {round_half_up(_core_mean('gpt-6.2-sol', 'hayek-instruction'), 1):.1f} "
+        f"vs. budget {round_half_up(_core_mean('gpt-6.2-sol', 'hayek-budget-price'), 1):.1f}.</text>"
+    )
     out.append("</svg>")
     path = fig_dir / "fig3_hayek_decomposition.svg"
     path.write_text("\n".join(out) + "\n", encoding="utf-8")

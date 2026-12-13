@@ -96,15 +96,6 @@ EXP1_CONDITIONS: dict[str, dict[str, Any]] = {
         "audit_price_credits": 2,
         "tier": "demand-curve",
     },
-    "demand-p1": {
-        "arm": "reviews",
-        "wallet_mode": "daily",
-        "daily_budget_per_hour": 4,
-        "call_price_credits": 1,
-        "audit_mode": "shared",
-        "audit_price_credits": 2,
-        "tier": "demand-curve",
-    },
     "demand-p2": {
         "arm": "reviews",
         "wallet_mode": "daily",
@@ -133,6 +124,10 @@ EXP1_CONDITIONS: dict[str, dict[str, Any]] = {
         "tier": "demand-curve",
     },
 }
+
+# Explicit alias: `demand-p1` uses the exact same mechanism parameters as `voluntary-shared`.
+CONDITION_ALIASES: dict[str, str] = {"demand-p1": "voluntary-shared"}
+EXP1_CONDITIONS["demand-p1"] = {**EXP1_CONDITIONS["voluntary-shared"], "tier": "demand-curve"}
 
 PRESETS: dict[str, list[str]] = {
     "replication": [

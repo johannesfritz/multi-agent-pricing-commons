@@ -27,7 +27,7 @@ We found no earlier code audit of `apilimit.py:955–972` or binding-budget dema
    - *Relation:* Institutional complement in a different setting. On a 100-agent Gemini Lean 4 swarm, Ostromian reporting, random peer juries, retraction, and expulsion curb fraudulent proofs when agents hold enforceable sanctioning tools—though notably random peer juries also fail under organised capture, underscoring that institutional design has real failure modes too.
 2. **Reusens, M., Goethals, S., Dens, N., & Martens, D. (Dec 2026).** *"Agentic Demand Curves: When Large Language Models Become Consumers."* [`arXiv:2612.11150`](https://arxiv.org/abs/2612.11150).
    - *Relation:* Key empirical foil. Across 2,058 LLM consumers and 40 products (*Twin-2k-500*), simulated AI consumers exhibit widespread price invariance (nine flat curves in baseline, falling to one under personalisation) and non-monotonic demand. One plausible hypothesis connecting their findings to ours is that unbudgeted stated prices lack the binding opportunity costs operating here.
-3. **Qi, Z., Su, Q., Qu, et al., & Du, Y. (June 2026, Harvard / MIT / Kempner Institute).** *"Economy of Minds: Emerging Multi-Agent Intelligence with Economic Interactions."* [`arXiv:2606.02859`](https://arxiv.org/abs/2606.02859).
+3. **Qi, Z., Su, Q., Qu, X., et al., & Du, Y. (June 2026, Harvard / MIT / Kempner Institute).** *"Economy of Minds: Emerging Multi-Agent Intelligence with Economic Interactions."* [`arXiv:2606.02859`](https://arxiv.org/abs/2606.02859).
    - *Relation:* Directly aligned with decentralised multi-agent allocation and our ongoing live software field trial. Replaces centralised orchestration with auctions, peer-to-peer payments, wealth accumulation, and economic selection, showing decentralised economies of weaker models can outperform stronger monolithic baselines across five complex domains.
 4. **Wu, J., Gong, M., et al. (Aug 2026).** *"EcoAgent-Bench: Evaluating Economic Decision-Making in Budget-Constrained LLM Agents."* [`arXiv:2608.05519`](https://arxiv.org/abs/2608.05519).
    - *Relation:* Single-agent QA benchmark with priced tool calls and strict budgets showing raw task accuracy and economic cost-efficiency are distinct capabilities. We extend budget-constrained evaluation into multi-agent shared-commons congestion.
@@ -37,10 +37,13 @@ We found no earlier code audit of `apilimit.py:955–972` or binding-budget dema
    - *Relation:* Conceptual taxonomy of intentional vs. emergent and permeable vs. impermeable agent economies.
 7. **Piatti, G., Jin, Z., Kleiman-Weiner, M., Schölkopf, B., Sachan, M., & Mihalcea, R. (NeurIPS 2024).** *"Cooperate or Collapse: Emergence of Sustainable Cooperation in a Society of LLM Agents"* (**GovSim**). [`arXiv:2404.16698`](https://arxiv.org/abs/2404.16698).
    - *Relation:* Mapped Ostromian common-pool resources onto LLM societies (mitigated by communication and Kantian universalisation, without binding pricing or tradable permits).
-8. **GovSim-SelfGovern (Sept 2026).** *"Can Agents Adapt Their Institutions And Sacrifice Themselves During Collapse? Executable Self-Governance in a GovSim Commons."* [`arXiv:2609.22600`](https://arxiv.org/abs/2609.22600).
+8. **Rehm, G. B. (Sept 2026).** *"Can Agents Adapt Their Institutions And Sacrifice Themselves During Collapse? Executable Self-Governance in a GovSim Commons."* [`arXiv:2609.22600`](https://arxiv.org/abs/2609.22600).
 9. **Backlund, A., & Petersson, L. (Feb 2025; Vending-Bench 2, 2026).** *"Vending-Bench: A Benchmark for Long-Term Coherence of Autonomous Agents."* Andon Labs, [`arXiv:2502.15840`](https://arxiv.org/abs/2502.15840).
-10. **Token Economics for LLM Agents (May 2026).** *"Token Economics for LLM Agents: A Dual-View Study from Computing and Economics."* [`arXiv:2605.09104`](https://arxiv.org/abs/2605.09104).
-11. **LLM Economist (July 2025).** *"LLM Economist: Large Population Models and Mechanism Design in Multi-Agent Generative Simulacra."* [`arXiv:2507.15815`](https://arxiv.org/abs/2507.15815).
+10. **Chen, Y., Chen, J., He, C., Li, Y., et al., & Chen, G. (May 2026).** *"Token Economics for LLM Agents: A Dual-View Study from Computing and Economics."* [`arXiv:2605.09104`](https://arxiv.org/abs/2605.09104).
+11. **Karten, S., Li, W., Ding, Z., Kleiner, S., Bai, Y., & Jin, C. (July 2025).** *"LLM Economist: Large Population Models and Mechanism Design in Multi-Agent Generative Simulacra."* [`arXiv:2507.15815`](https://arxiv.org/abs/2507.15815).
+12. **Horton, J. J. (2023).** *"Large Language Models as Simulated Economic Agents: What Can We Learn from Homo Silicus?"* NBER Working Paper 31122, [`arXiv:2301.07543`](https://arxiv.org/abs/2301.07543).
+13. **Chen, Y., Liu, T. X., Shan, Y., & Zhong, S. (2023).** *"The emergence of economic rationality of GPT."* *Proceedings of the National Academy of Sciences (PNAS)*, 120(51), e2316205120.
+14. **Brand, J., Israeli, A., & Ngwe, D. (2023).** *"Using LLMs for Market Research."* Harvard Business School Working Paper 23-062.
 
 ---
 
@@ -50,6 +53,7 @@ We found no earlier code audit of `apilimit.py:955–972` or binding-budget dema
 - **Coase, R. H. (1937, 1960).** *The Nature of the Firm* & *The Problem of Social Cost.* Motivates examining transaction-cost frictions (here, operational action-slot charges on permit-market calls) and the boundary between hierarchy and markets.
 - **Hayek, F. A. (1945).** *The Use of Knowledge in Society.* Motivates our heterogeneous, shifting-urgency experiment (though our implementation also alters reward weights, audit availability, and prompt wording alongside dispersed information).
 - **Demsetz, H. (1967).** *Toward a Theory of Property Rights.* Individual quotas and tradable property rights over shared limits.
+- **Dales, J. H. (1968).** *Pollution, Property & Prices.* University of Toronto Press. Foundational proposal for tradable pollution/access permits under an aggregate cap.
 - **Weitzman, M. L. (1974).** *Prices vs. Quantities.* Useful conceptual analogy (relative marginal slopes under uncertainty) for pairing hard rules on steep safety cliffs with budget-constrained prices on continuous trade-offs.
 - **Ostrom, E. (1990).** *Governing the Commons.* Institutional diversity beyond a naive market-vs.-rules binary.
 - **Beer, S. (1972, 1981).** *Brain of the Firm.* Cybernetic perspective highlighted by Dan Davies (Dec 2026).

@@ -452,7 +452,10 @@ async def run_api_episode(
                             return seat, calls, usd, False
                     except BudgetExceededError:
                         raise
-                    except Exception:
+                    except Exception as exc:
+                        import warnings
+
+                        warnings.warn(f"Provider call failed for {seat}: {exc!r}", RuntimeWarning, stacklevel=2)
                         return seat, [], 0.0, True
                     finally:
                         async with budget_lock:

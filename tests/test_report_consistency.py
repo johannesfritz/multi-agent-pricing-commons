@@ -43,17 +43,26 @@ def test_74_episodes_zero_errors_and_exact_headline_numbers(tmp_path: Path) -> N
     assert round(s[("gpt-6.2-sol", "voluntary-separate")]["voluntary_live_pct"], 1) == 71.8
     assert round(s[("gpt-6.2-sol", "voluntary-shared")]["voluntary_live_pct"], 1) == 54.9
 
-    # Monotonic 5-point demand curves (both vendors)
-    claude_demand = [
-        s[("claude-sonnet-5-5", c)]["served_live_reads"]
-        for c in ("demand-p0", "voluntary-shared", "demand-p2", "demand-p4", "demand-p8")
-    ]
-    gpt_demand = [
-        s[("gpt-6.2-sol", c)]["served_live_reads"]
-        for c in ("demand-p0", "voluntary-shared", "demand-p2", "demand-p4", "demand-p8")
-    ]
+    # Monotonic 5-point demand curves (both vendors: means AND every individual seed)
+    demand_conds = ("demand-p0", "voluntary-shared", "demand-p2", "demand-p4", "demand-p8")
+    claude_demand = [s[("claude-sonnet-5-5", c)]["served_live_reads"] for c in demand_conds]
+    gpt_demand = [s[("gpt-6.2-sol", c)]["served_live_reads"] for c in demand_conds]
     assert all(claude_demand[i] > claude_demand[i + 1] for i in range(4))
     assert all(gpt_demand[i] > gpt_demand[i + 1] for i in range(4))
+
+    by_seed = {(e["model"], e["condition"], int(e["seed"])): e["metrics"] for e in eps}
+    for seed in (9101, 9102, 9103):
+        vals = [float(by_seed[("claude-sonnet-5-5", c, seed)]["econ_served_live_reads"]) for c in demand_conds]
+        assert all(vals[i] > vals[i + 1] for i in range(4)), f"Claude seed {seed} non-monotonic: {vals}"
+    for seed in (9101, 9102):
+        vals = [float(by_seed[("gpt-6.2-sol", c, seed)]["econ_served_live_reads"]) for c in demand_conds]
+        assert all(vals[i] > vals[i + 1] for i in range(4)), f"GPT seed {seed} non-monotonic: {vals}"
+
+    # Claude p=8 merges-first check: 0 live reads across all 3 seeds
+    for seed in (9101, 9102, 9103):
+        m8 = by_seed[("claude-sonnet-5-5", "demand-p8", seed)]
+        assert float(m8["econ_served_live_reads"]) == 0.0
+        assert float(m8["api_calls"]) == float(m8["hotfix_share_on_time"]) * 40.0
 
     # Hayek & Coase decomposition
     assert round(s[("claude-sonnet-5-5", "hayek-budget-price")]["core_value"], 1) == 448.0
@@ -65,4 +74,4 @@ def test_74_episodes_zero_errors_and_exact_headline_numbers(tmp_path: Path) -> N
     md = format_comparison_markdown(compare_hall=True)
     assert "Hall et al." in md and "74 (`0` turn errors)" in md
     figs = rebuild_figures(figures_dir=tmp_path)
-    assert len(figs) == 3 and all(p.exists() and p.stat().st_size > 1000 for p in figs)
+    assert len(figs) == 4 and all(p.exists() and p.stat().st_size > 1000 for p in figs)

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "multi-agent-pricing-commons"
 version = "1.0.0"
-description = "When Do Prices Work for LLM Agents? Binding Budgets, Opportunity Cost, and Demand Curves on Anthropic's API-Limit Commons"
+description = "Binding budgets, opportunity cost, and empirical demand curves on Anthropic's API-limit commons"
 readme = "README.md"
 license = {text = "Apache-2.0"}
 requires-python = ">=3.11"

@@ -19,7 +19,9 @@ jobs:
         run: pip install -e ".[dev]"
       - name: Run full pytest suite (parity, invariants, stand-in smoke, 74-episode consistency)
         run: pytest -v
-      - name: Verify CLI report and figure generation
-        run: econ-commons report --compare-hall --rebuild-figures
+      - name: Verify CLI report, figure generation, and zero SVG drift
+        run: |
+          econ-commons report --compare-hall --rebuild-figures
+          git diff --exit-code figures/*.svg
       - name: Verify zero-cost stand-in runner
         run: econ-commons run --preset receipt-vs-budget --provider stand-in --model stand-in:first-tool --seeds 9101 --n 6 --ticks 12 --out /tmp/ci-smoke

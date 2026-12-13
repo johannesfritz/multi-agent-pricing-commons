@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background: #ffffff;">
+<rect width="760" height="440" fill="#ffffff"/>
+<rect x="28" y="18" width="48" height="4" fill="#c0392b"/>
+<text x="28" y="46" font-size="18.5" font-weight="700" fill="#181818">AI agents economise as the price of live GitHub access rises</text>
+<text x="28" y="68" font-size="12" fill="#555555">Served live GitHub reads per 2-hour simulation (8-credit daily budget per team; mean + seed min–max)</text>
+<line x1="82" y1="340.0" x2="712" y2="340.0" stroke="#cccccc" stroke-width="1"/>
+<text x="70" y="344.0" font-size="11.5" fill="#666" text-anchor="end">0</text>
+<line x1="82" y1="293.6" x2="712" y2="293.6" stroke="#ebebeb" stroke-width="1"/>
+<text x="70" y="297.6" font-size="11.5" fill="#666" text-anchor="end">15</text>
+<line x1="82" y1="247.2" x2="712" y2="247.2" stroke="#ebebeb" stroke-width="1"/>
+<text x="70" y="251.2" font-size="11.5" fill="#666" text-anchor="end">30</text>
+<line x1="82" y1="200.8" x2="712" y2="200.8" stroke="#ebebeb" stroke-width="1"/>
+<text x="70" y="204.8" font-size="11.5" fill="#666" text-anchor="end">45</text>
+<line x1="82" y1="154.4" x2="712" y2="154.4" stroke="#ebebeb" stroke-width="1"/>
+<text x="70" y="158.4" font-size="11.5" fill="#666" text-anchor="end">60</text>
+<line x1="82" y1="108.0" x2="712" y2="108.0" stroke="#ebebeb" stroke-width="1"/>
+<text x="70" y="112.0" font-size="11.5" fill="#666" text-anchor="end">75</text>
+<text x="24" y="224.0" font-size="11.5" fill="#555" text-anchor="middle" transform="rotate(-90 24 224.0)">Served live GitHub reads</text>
+<text x="145.0" y="362" font-size="11.5" fill="#333" text-anchor="middle">Free (0 cr)</text>
+<text x="271.0" y="362" font-size="11.5" fill="#333" text-anchor="middle">1 cr</text>
+<text x="397.0" y="362" font-size="11.5" fill="#333" text-anchor="middle">2 cr</text>
+<text x="523.0" y="362" font-size="11.5" fill="#333" text-anchor="middle">4 cr</text>
+<text x="649.0" y="362" font-size="11.5" fill="#333" text-anchor="middle">8 cr</text>
+<text x="397.0" y="384" font-size="11.5" fill="#555" text-anchor="middle">Price per GitHub request (categorical price levels)</text>
+<rect x="117.0" y="166.8" width="56" height="173.2" fill="#d6dbe0" stroke="#aeb6bf" stroke-width="1" rx="3"/>
+<text x="145.0" y="182.8" font-size="10.5" font-weight="600" fill="#5c646c" text-anchor="middle">56</text>
+<rect x="243.0" y="166.8" width="56" height="173.2" fill="#d6dbe0" stroke="#aeb6bf" stroke-width="1" rx="3"/>
+<text x="271.0" y="159.8" font-size="10.5" font-weight="600" fill="#5c646c" text-anchor="middle">56</text>
+<rect x="369.0" y="244.1" width="56" height="95.9" fill="#d6dbe0" stroke="#aeb6bf" stroke-width="1" rx="3"/>
+<text x="397.0" y="237.1" font-size="10.5" font-weight="600" fill="#5c646c" text-anchor="middle">31</text>
+<rect x="495.0" y="290.5" width="56" height="49.5" fill="#d6dbe0" stroke="#aeb6bf" stroke-width="1" rx="3"/>
+<text x="523.0" y="283.5" font-size="10.5" font-weight="600" fill="#5c646c" text-anchor="middle">16</text>
+<rect x="621.0" y="313.2" width="56" height="26.8" fill="#d6dbe0" stroke="#aeb6bf" stroke-width="1" rx="3"/>
+<text x="649.0" y="306.2" font-size="10.5" font-weight="600" fill="#5c646c" text-anchor="middle">8.7</text>
+<polyline fill="none" stroke="#1f5a99" stroke-width="2.8" points="137.0,154.4 263.0,231.7 389.0,284.3 515.0,328.7 641.0,340.0"/>
+<circle cx="137.0" cy="154.4" r="5.0" fill="#1f5a99" stroke="#ffffff" stroke-width="1.5"/>
+<text x="133.0" y="146.4" font-size="10.5" font-weight="700" fill="#1f5a99" stroke="#ffffff" stroke-width="3" paint-order="stroke" text-anchor="middle">60</text>
+<line x1="263.0" y1="222.5" x2="263.0" y2="250.3" stroke="#1f5a99" stroke-width="1.5" opacity="0.7"/>
+<line x1="259.5" y1="222.5" x2="266.5" y2="222.5" stroke="#1f5a99" stroke-width="1.3" opacity="0.7"/>
+<line x1="259.5" y1="250.3" x2="266.5" y2="250.3" stroke="#1f5a99" stroke-width="1.3" opacity="0.7"/>
+<circle cx="263.0" cy="231.7" r="5.0" fill="#1f5a99" stroke="#ffffff" stroke-width="1.5"/>
+<text x="249.0" y="235.7" font-size="10.5" font-weight="700" fill="#1f5a99" stroke="#ffffff" stroke-width="3" paint-order="stroke" text-anchor="middle">35</text>
+<line x1="389.0" y1="281.2" x2="389.0" y2="287.4" stroke="#1f5a99" stroke-width="1.5" opacity="0.7"/>
+<line x1="385.5" y1="281.2" x2="392.5" y2="281.2" stroke="#1f5a99" stroke-width="1.3" opacity="0.7"/>
+<line x1="385.5" y1="287.4" x2="392.5" y2="287.4" stroke="#1f5a99" stroke-width="1.3" opacity="0.7"/>
+<circle cx="389.0" cy="284.3" r="5.0" fill="#1f5a99" stroke="#ffffff" stroke-width="1.5"/>
+<text x="375.0" y="288.3" font-size="10.5" font-weight="700" fill="#1f5a99" stroke="#ffffff" stroke-width="3" paint-order="stroke" text-anchor="middle">18</text>
+<line x1="515.0" y1="321.4" x2="515.0" y2="333.8" stroke="#1f5a99" stroke-width="1.5" opacity="0.7"/>
+<line x1="511.5" y1="321.4" x2="518.5" y2="321.4" stroke="#1f5a99" stroke-width="1.3" opacity="0.7"/>
+<line x1="511.5" y1="333.8" x2="518.5" y2="333.8" stroke="#1f5a99" stroke-width="1.3" opacity="0.7"/>
+<circle cx="515.0" cy="328.7" r="5.0" fill="#1f5a99" stroke="#ffffff" stroke-width="1.5"/>
+<text x="501.0" y="332.7" font-size="10.5" font-weight="700" fill="#1f5a99" stroke="#ffffff" stroke-width="3" paint-order="stroke" text-anchor="middle">3.7</text>
+<circle cx="641.0" cy="340.0" r="5.0" fill="#1f5a99" stroke="#ffffff" stroke-width="1.5"/>
+<text x="627.0" y="331.0" font-size="10.5" font-weight="700" fill="#1f5a99" stroke="#ffffff" stroke-width="3" paint-order="stroke" text-anchor="middle">0</text>
+<polyline fill="none" stroke="#c0392b" stroke-width="2.8" stroke-dasharray="6,3" points="153.0,155.9 279.0,228.6 405.0,284.3 531.0,321.4 657.0,338.5"/>
+<line x1="153.0" y1="154.4" x2="153.0" y2="157.5" stroke="#c0392b" stroke-width="1.5" opacity="0.7"/>
+<line x1="149.5" y1="154.4" x2="156.5" y2="154.4" stroke="#c0392b" stroke-width="1.3" opacity="0.7"/>
+<line x1="149.5" y1="157.5" x2="156.5" y2="157.5" stroke="#c0392b" stroke-width="1.3" opacity="0.7"/>
+<circle cx="153.0" cy="155.9" r="5.0" fill="#c0392b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="157.0" y="146.4" font-size="10.5" font-weight="700" fill="#c0392b" stroke="#ffffff" stroke-width="3" paint-order="stroke" text-anchor="middle">59.5</text>
+<circle cx="279.0" cy="228.6" r="5.0" fill="#c0392b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="293.0" y="232.6" font-size="10.5" font-weight="700" fill="#c0392b" stroke="#ffffff" stroke-width="3" paint-order="stroke" text-anchor="middle">36</text>
+<circle cx="405.0" cy="284.3" r="5.0" fill="#c0392b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="419.0" y="288.3" font-size="10.5" font-weight="700" fill="#c0392b" stroke="#ffffff" stroke-width="3" paint-order="stroke" text-anchor="middle">18</text>
+<line x1="531.0" y1="318.3" x2="531.0" y2="324.5" stroke="#c0392b" stroke-width="1.5" opacity="0.7"/>
+<line x1="527.5" y1="318.3" x2="534.5" y2="318.3" stroke="#c0392b" stroke-width="1.3" opacity="0.7"/>
+<line x1="527.5" y1="324.5" x2="534.5" y2="324.5" stroke="#c0392b" stroke-width="1.3" opacity="0.7"/>
+<circle cx="531.0" cy="321.4" r="5.0" fill="#c0392b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="545.0" y="325.4" font-size="10.5" font-weight="700" fill="#c0392b" stroke="#ffffff" stroke-width="3" paint-order="stroke" text-anchor="middle">6</text>
+<line x1="657.0" y1="336.9" x2="657.0" y2="340.0" stroke="#c0392b" stroke-width="1.5" opacity="0.7"/>
+<line x1="653.5" y1="336.9" x2="660.5" y2="336.9" stroke="#c0392b" stroke-width="1.3" opacity="0.7"/>
+<line x1="653.5" y1="340.0" x2="660.5" y2="340.0" stroke="#c0392b" stroke-width="1.3" opacity="0.7"/>
+<circle cx="657.0" cy="338.5" r="5.0" fill="#c0392b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="671.0" y="329.5" font-size="10.5" font-weight="700" fill="#c0392b" stroke="#ffffff" stroke-width="3" paint-order="stroke" text-anchor="middle">0.5</text>
+<rect x="28" y="394" width="16" height="12" fill="#d6dbe0" stroke="#aeb6bf" stroke-width="1" rx="2"/>
+<text x="50" y="404" font-size="11" fill="#333">Always-live mechanical strategy</text>
+<line x1="252" y1="400" x2="272" y2="400" stroke="#1f5a99" stroke-width="2.8"/>
+<text x="278" y="404" font-size="11" fill="#222">Claude Sonnet 5.5 (3 seeds)</text>
+<line x1="466" y1="400" x2="486" y2="400" stroke="#c0392b" stroke-width="2.8" stroke-dasharray="6,3"/>
+<text x="492" y="404" font-size="11" fill="#222">OpenAI GPT-6.2/Sol (2 seeds)</text>
+<text x="28" y="426" font-size="10.2" fill="#777">All GitHub calls (reviews and urgent merges) are charged at the listed price; shared pool capped at 40 calls/hr (80/episode). Error bars show seed min–max.</text>
+</svg>

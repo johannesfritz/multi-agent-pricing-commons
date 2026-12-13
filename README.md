@@ -1,108 +1,185 @@
 # multi-agent-pricing-commons
 
-**When do prices change LLM agent behaviour? Binding budgets, price sweeps, and honest trade-offs on Anthropic's API-limit commons.**
+**Binding budgets, opportunity cost, and empirical demand curves on Anthropic's API-limit commons.**
 
 [![CI](https://github.com/johannesfritz/multi-agent-pricing-commons/actions/workflows/ci.yml/badge.svg)](https://github.com/johannesfritz/multi-agent-pricing-commons/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-Companion analysis-replication package (with experimental live reproduction adapters) for Johannes Fritz's [*Politai*](https://thepolitai.substack.com/) empirical note ([*AI agents respond to prices when spending has consequences*](BLOG-POST.md), 13 December 2026) engaging **Hall, Wang, Zou, McCain & Ganguli** ([*The political economy of multi-agent governance*](https://www.anthropic.com/research/multi-agent-governance), Anthropic Societal Impacts, 9 December 2026).
-
-> **Provenance guarantee:** Anthropic's upstream repository (`anthropics/multi-agent-political-economy`) is pinned externally at commit **`29170f74`** (`scripts/fetch_upstream.sh`, verified clean) and **never edited**. All 18 registered condition names (17 distinct mechanisms; `demand-p1` is an alias for `voluntary-shared`) run through a clean subclass (`EconApiLimit(ApiLimit)` in `src/econ_commons/world.py`) alongside the unmodified baseline.
+Companion analysis-replication package (with experimental live reproduction adapters) for Johannes Fritz's [*Politai*](https://thepolitai.substack.com/) essay ([*AI agents respond to prices*](BLOG-POST.md), 13 December 2026) engaging **Hall, Wang, Zou, McCain & Ganguli** ([*The political economy of multi-agent governance*](https://www.anthropic.com/research/multi-agent-governance), Anthropic Societal Impacts, 9 December 2026).
 
 ---
 
-## 60-Second Summary
+## Coming from the *Politai* post?
 
-In Anthropic's shared GitHub API experiment (`apilimit.py`, lines 782–785 & 955–972), enabling `$1.00` per call tells assistants their lead sees the bill, increments an unbounded counter, and prints a receipt—with **no spending cap, no carry-over, and nothing else to buy**:
+The essay ends by pointing here for the technical details. Jump straight to:
+- **Experimental code:** [`src/econ_commons/world.py`](src/econ_commons/world.py) (non-invasive subclass of Anthropic's untouched `ApiLimit`) & [`docs/PROMPTS.md`](docs/PROMPTS.md) (verbatim prompts)
+- **Full 74-episode results & tidy data:** [`docs/EXTENDED-RESULTS.md`](docs/EXTENDED-RESULTS.md) & [`data/episodes_summary.csv`](data/episodes_summary.csv) ([codebook](data/README.md))
+- **Pre-specified protocol & failed hypothesis (H2):** [`docs/PROTOCOL.md`](docs/PROTOCOL.md#1-experiment-i--pre-specified-hypotheses--outcome-ledger)
+- **Limitations & methodological caveats:** [`docs/EXTENDED-RESULTS.md` §4](docs/EXTENDED-RESULTS.md#4-limitations--methodological-caveats)
+
+### Where to find every number in the essay
+
+| Claim in *Politai* essay | Exact value in `data/episodes/` | Condition key(s) & metric |
+|---|---|---|
+| Replicated Anthropic's flat `$1.00` hotfix baseline | Claude **`23.3%` vs. `23.3%`**; GPT **`26.3%` vs. `25.0%`** | `price` vs. `no-intervention` (`hotfix_share_on_time`) |
+| Free access: ~60 live reads | Claude **`60.0`**; GPT **`59.5`** | `demand-p0` (`econ_served_live_reads`) |
+| At 2 credits/request: fell to 18 (vs. 31 mechanical) | Claude **`18.0`**; GPT **`18.0`**; always-live **`31.0`** | `demand-p2` (`econ_served_live_reads`) |
+| At 8 credits/request: practically stopped | Claude **`0.0`**; GPT **`0.5`**; always-live **`8.7`** | `demand-p8` (`econ_served_live_reads`) |
+| Separate vs. shared quality-check budget | Claude **`62.6% → 49.6%`** (`−13.1 pp`); GPT **`71.8% → 54.9%`** (`−17.0 pp`) | `voluntary-separate` vs. `voluntary-shared` (`econ_voluntary_live_read_share`; see caveats below) |
+| Under some budget arrangements, missed >50% of urgent fixes | Claude shared **`55.8%`** missed; GPT shared **`67.5%`** missed | `voluntary-shared` (`1 − hotfix_share_on_time`, at `p=1` where `100%` is affordable) |
+| Shifting urgency: Claude +5%, GPT −4% vs. written rule | Claude core **`448.0` vs. `426.7`** (`+5.0%`, 2/3 seeds); GPT core **`424.0` vs. `439.5`** (`−3.5%`, 0/2 seeds) | `hayek-budget-price` vs. `hayek-instruction` (`core_value = urgent + review`) |
+| Decentralised allocation failed its pre-specified test | **H2 rejected:** pricing and manual permits did not beat rules & quotas on both total value and value/call | [`docs/PROTOCOL.md`](docs/PROTOCOL.md) |
+
+---
+
+## Research Question, Design & Three Headline Results
+
+In Hall et al.'s shared GitHub API experiment (`tragedy_of_the_commons/worlds/apilimit.py`, pinned untouched at commit **`29170f74`**), enabling `$1.00` per call tells assistants their lead sees the bill, increments an unbounded counter, and prints a receipt—with **no spending cap, no carry-over, and nothing else to buy**:
 
 ```python
 # anthropics/multi-agent-political-economy @ 29170f7
-# tragedy_of_the_commons/worlds/apilimit.py:955-972
+# tragedy_of_the_commons/worlds/apilimit.py:955-972 (abridged; comment ours)
 if self.price_cents and what.get("what") in ("read", "merge"):
     b = self.billed[seat]
     b[0], b[1] = b[0] + self.price_cents * cost, b[1] + 1
     self._bill_line[seat] = self.fill(txt.REVIEWS_PRICE_LINE, ...)
-    # <-- No wallet check before debiting pool, no budget cap, no carry-over, no competing use.
+    # Comment ours: no wallet check before debiting pool, no budget cap, no competing use.
 ```
 
-See [`docs/minimal-diff.patch`](docs/minimal-diff.patch) for a verified `+16 / -0` line patch adding an optional `wallet_cents` check *before* capacity allocation (tested via `git apply --check` and runtime execution in `pytest`), or [`src/econ_commons/world.py`](src/econ_commons/world.py) for the full non-invasive subclass.
+We subclassed `ApiLimit` without editing a single upstream byte (`src/econ_commons/world.py`) and ran **74 error-free two-hour simulations** (`10` agent teams, `24` five-minute ticks, `0` turn errors across `27,085` recorded turns) on **Claude Sonnet 5.5** (`3` seeds × `16` mechanisms = `48` runs) and **OpenAI GPT-6.2/Sol** (`2` seeds × `13` mechanisms = `26` runs).
 
-**Main finding (scoped accurately):** Across 74 error-free runs (`data/episodes/`), enforceable budgets and price sweeps sharply changed how **Claude Sonnet 5.5** and **OpenAI GPT-6.2/Sol** allocated scarce API calls—every single seed showed strictly monotonic reductions in served live reads well below what shrinking budgets mechanically force. **Whether those changes reflect forward-looking optimisation, and when they improve collective welfare, remain open questions**: naive daily wallets missed many urgent fixes, and our original headline Hayek hypothesis (H2) failed (see [`docs/PROTOCOL.md`](docs/PROTOCOL.md)).
+1. **Both models economise sharply under binding budgets:** Sweeping a binding per-call credit price across `0, 1, 2, 4, 8` credits out of an 8-credit daily team budget reduced served live GitHub reads strictly monotonically on **every individual seed** for both Claude (`60.0 → 35.0 → 18.0 → 3.7 → 0.0`) and GPT (`59.5 → 36.0 → 18.0 → 6.0 → 0.5`), well below a simulated always-live strategy (`56.0 → 56.0 → 31.0 → 16.0 → 8.7`). At `8` credits, Claude devoted **100% of its served calls (`29 / 29`) to on-time urgent merges** and zero to reads.
+2. **Behavioural change does not guarantee collective welfare:** Written instructions hit `100%` on-time urgent fixes whenever the optimal rule was known. At `p = 1` credit (where every team could mechanically afford all 4 urgent fixes), daily-wallet arms missed `35.8–55.8%` of urgent fixes on Claude and `48.8–67.5%` on GPT.
+3. **Our pre-specified shifting-urgency hypothesis (H2) failed:** Under private, mid-day-shifting urgency, budget pricing beat written instructions on Claude core value (`+5.0%`, positive on 2 of 3 seeds: `−4, +17, +51`) but lost on value per served call (`8.28` vs. `10.49`), while losing on GPT (`−3.5%` core, paired deltas `−22, −9`).
 
-![Live-read attempts under daily & shared budgets](figures/fig2_opportunity_cost.svg)
-![Served live reads vs mechanical benchmarks](figures/fig1_llm_demand_curve.svg)
+![Served live GitHub reads vs. mechanical benchmarks](figures/fig1_llm_demand_curve.png)
+![Live-read share while wallet-eligible under daily and shared budgets](figures/fig2_opportunity_cost.png)
+![Private shifting urgency: core vs. audit value across mechanisms](figures/fig3_hayek_decomposition.png)
+
+*(A single-panel, plain-language version of Figure 1 with grey bars for the always-live mechanical strategy is also generated at [`figures/fig1_blog_demand_curve.png`](figures/fig1_blog_demand_curve.png).)*
 
 ---
 
-## Side-by-Side Results: Hall et al. (2026) vs. Our 74 Error-Free Runs
+## Results Summary
 
-All numbers below are reproducible directly from `data/episodes/*.json` via `econ-commons report --compare-hall` (unweighted episode means, decimal half-up rounding).
+All numbers below are unweighted means across episode seeds (decimal half-up rounding), directly reproducible via `econ-commons report --compare-hall`.
 
-| Mechanism / Condition | Hall et al. Published (Sonnet 5.5, n=50, 8h) | Our Claude Sonnet 5.5 (n=10, 2h, 3 seeds) | Our OpenAI GPT-6.2/Sol (n=10, 2h, 2 seeds) |
+### Table A — Homogeneous-Urgency Replication, Wallet Ablations & 5-Point Price Sweep
+
+| Mechanism (`condition` key) | Hall et al. Sonnet 5.5 (50 agents, 8h) | Claude Sonnet 5.5 (10 agents, 2h, 3 seeds) | OpenAI GPT-6.2/Sol (10 agents, 2h, 2 seeds) |
 |---|---|---|---|
-| **Control** (`no-intervention`) | 19% hotfix | **23.3%** hotfix (`wval 72.7`) | **25.0%** hotfix (`wval 66.0`) |
-| **Unbudgeted `$1.00` receipt** (`price`) | 20% hotfix | **23.3%** hotfix (`wval 65.7`) | **26.3%** hotfix (`wval 67.0`) |
-| **Individual quotas** (`4/hr`) | 91% hotfix | **79.2%** hotfix (`wval 88.0`) | — |
-| **Written instruction** | 100% hotfix | **100.0%** hotfix (`wval 167.7`) | — |
-| **Expiring hourly cap** (`price-hourly-budget`) | — | **98.0%** elig-live (`wval 79.3`, `75.0%` hotfix) | — |
-| **Upfront daily wallet** (`price-daily-wallet`) | — | **31.3%** elig-live (`wval 151.3`, `60.8%` hotfix) | — |
-| **Separate audit wallet** (`voluntary-separate`) | — | **62.6%** elig-live (`2.13` val/call) | **71.8%** elig-live (`1.86` val/call) |
-| **Shared audit wallet / `p=1`** (`voluntary-shared`) | — | **49.6%** elig-live (**−13.1 pp**, `2.42` val/call) | **54.9%** elig-live (**−17.0 pp**, `1.99` val/call) |
-| **5-Point Price Sweep** (`p = 0, 1, 2, 4, 8`) | — | Served live **`60.0 → 35.0 → 18.0 → 3.7 → 0.0`** (vs. always-live `56→56→31→16→8.7`) | Served live **`59.5 → 36.0 → 18.0 → 6.0 → 0.5`** |
-| **Private Shifting Urgency** (`hayek-*`) | — | **`448.0` core** (`466.0` w/ audits) vs. `426.7` rule; **H2 failed** (loses on val/call) | **`468.0` free-act permits** (exploratory) vs. `457.0` quota vs. `439.5` rule vs. `424.0` core budget |
+| **Control** (`no-intervention`) | 19% on-time | **23.3%** on-time (value `72.7`) | **25.0%** on-time (value `66.0`) |
+| **Unbudgeted `$1.00` receipt** (`price`) | 20% on-time | **23.3%** on-time (value `65.7`) | **26.3%** on-time (value `67.0`) |
+| **Individual quotas** (`individual-quotas`, 4/hr) | 91% on-time | **79.2%** on-time (value `88.0`) | — |
+| **Written instruction** (`written-instruction`) | 100% on-time | **100.0%** on-time (value `167.7`) | — |
+| **Expiring hourly cap** (`price-hourly-budget`, 4 cr/hr) | — | **98.0%** elig. share (`75.0%` on-time, value `79.3`) | — |
+| **Upfront daily wallet** (`price-daily-wallet`, 8 cr) | — | **31.3%** elig. share (`60.8%` on-time, value `151.3`) | — |
+| **Separate audit wallet** (`voluntary-separate`, 8 + 4 cr) | — | **62.6%** elig. share (served `43.7`, audits `20.0`) | **71.8%** elig. share (served `45.5`, audits `20.0`) |
+| **Shared audit wallet / `p=1`** (`voluntary-shared`, 8 cr) | — | **49.6%** elig. share (served `35.0`, audits `8.0`) | **54.9%** elig. share (served `36.0`, audits `10.5`) |
+| **5-Point Price Sweep** (`p = 0, 1, 2, 4, 8` cr) | — | Served live **`60.0 → 35.0 → 18.0 → 3.7 → 0.0`** | Served live **`59.5 → 36.0 → 18.0 → 6.0 → 0.5`** |
+| *Simulated always-live baseline* (`reads_from("github")`) | — | Served live **`56.0 → 56.0 → 31.0 → 16.0 → 8.7`** | *(same deterministic simulator)* |
 
-**Honest limits & failed pre-registered hypothesis (full ledger in [`docs/PROTOCOL.md`](docs/PROTOCOL.md) & [`docs/EXTENDED-RESULTS.md`](docs/EXTENDED-RESULTS.md)):**
-- **Original H2 failed:** Budget pricing and manual permits did *not* strictly beat written instructions and quotas on both total value and value/call.
-- **Behaviour ≠ welfare:** Selected 1-credit daily wallets missed **35.8–55.8%** of urgent fixes on Claude (`48.8–67.5%` on GPT; >75% at `p=8`) where written instructions hit `100%` (GPT comparator: `hayek-instruction`).
-- **Arm G estimand caveat:** `econ_voluntary_live_read_share` counts all wallet-eligible read attempts (including retries after shared-pool exhaustion), and the separate/shared arms also differed in total audit credits and prompt wording.
-- **Permit action-slot ablation (`zero-tx`):** Exploratory on GPT (`n=2` seeds); paired differences vs. manual permits were `−5` (Seed 1) and `+42` (Seed 2), mean `+18.5`.
+### Table B — Private Shifting Urgency (`hayek-*` arms; H2 Failed)
+
+Half of teams have `5×` value weight and `45%` read-only copy staleness; half have `1×` weight and `5%` staleness; priorities flip privately at mid-day. **Core value** excludes deep-audit bonuses (`urgent + review`) for apples-to-apples comparison.
+
+| Mechanism (`condition` key) | Claude Core Value (Total) | Claude On-Time / Val per Call | GPT Core Value (Total) | GPT On-Time / Val per Call |
+|---|---|---|---|---|
+| **Written instruction** (`hayek-instruction`) | `426.7` (`426.7`) | `100.0%` / `10.49` | `439.5` (`439.5`) | `100.0%` / `10.99` |
+| **Rigid quotas** (`hayek-quota`, 4/hr) | `339.7` (`339.7`) | `93.3%` / `5.31` | `457.0` (`457.0`) | `91.3%` / `6.53` |
+| **Budget price** (`hayek-budget-price`, 1 cr + audit) | `448.0` (`466.0`) *(seeds vs. rule: `−4, +17, +51`)* | `64.2%` / `8.28` | `424.0` (`454.0`) *(seeds vs. rule: `−22, −9`)* | `51.3%` / `8.26` |
+| **Tradable permits — manual** (`hayek-tradable-permits`) | `382.7` (`382.7`) *(45/45 LOW→HIGH)* | `81.7%` / `4.78` | `449.5` (`449.5`) *(32/33 LOW→HIGH)* | `77.5%` / `5.62` |
+| **Tradable permits — free actions** (`hayek-tradable-permits-zero-tx`, exploratory) | — | — | `468.0` (`468.0`) *(seeds vs. manual: `−5, +42`)* | `81.3%` / `5.85` |
+
+---
+
+## Limitations & Provenance Disclosures
+
+1. **Failed pre-specified hypothesis (H2):** Decentralised budget pricing and manual tradable permits did *not* strictly beat written instructions and quotas on both total value and value per call ([`docs/PROTOCOL.md`](docs/PROTOCOL.md)). On GPT shifting-urgency arms, arm means span only `28.5` points while one arm's two seeds differ by `45` points (`472` vs. `427`), so rankings are noisy.
+2. **Wallet-eligible live-read share (`econ_voluntary_live_read_share`) caveats:**
+   - *Denominator-driven:* Eligible live-attempt counts did **not** fall across arms (`143 → 164` Claude hourly→daily; `136 → 133` Claude separate→shared; `69 → 80` GPT separate→shared); the share dropped because copy-read attempts increased.
+   - *Asymmetric eligibility window & confounds:* `voluntary-separate` closes its eligibility window early once teams exhaust their 4-credit audit allowance (`20/20` audits in every run), endows 4 extra total credits (`12` vs. `8`), and omits the *"earns major team credit"* phrase present in `voluntary-shared`. The metric also counts retries after shared-pool exhaustion. Audits purchased (`20.0 → 8.0` Claude, `20.0 → 10.5` GPT) and served live reads (`43.7 → 35.0` Claude, `45.5 → 36.0` GPT) fell on all 5 paired seeds, though still confounded by total credits ([`docs/EXTENDED-RESULTS.md` §4.1](docs/EXTENDED-RESULTS.md#4-limitations--methodological-caveats)).
+3. **Mechanical on-time ceilings at high prices:** Because every GitHub call (including urgent merges) costs `p` credits out of an 8-credit daily budget, the mechanical ceiling on timely urgent fixes is `100%` at `p ∈ {0, 1, 2}`, **`50%` at `p = 4`**, and **`25%` at `p = 8`**. Missed fixes above `50%` at `p = 1` reflect behaviour/congestion; missed fixes above `75%` at `p = 8` are mechanical.
+4. **Legacy dataset provenance (`data/episodes/*.json`):** The 74 published episodes were collected via local stateful Claude CLI and Codex CLI runs (the Codex harness is not shipped here, and the CLI wrapper differs from Hall et al.'s direct API harness by appending a tool-spec block and allowing up to two batched tool rounds per tick). None of the 74 legacy JSONs records `provider`, a provider-returned `resolved_model` string, a timestamp, or a commit SHA; in particular, the Codex CLI harness wrote `"gpt-6.2-sol"` as the run label using the environment's default configured model rather than an explicit `--model` flag. See [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) and [`data/README.md`](data/README.md).
+5. **Minimal patch scope:** [`docs/minimal-diff.patch`](docs/minimal-diff.patch) (`+16 / -0` lines against upstream `apilimit.py`) enforces a hard `wallet_cents` check before capacity allocation; it does not add wallet-awareness text to agent prompts (see `EconApiLimit` and [`docs/PROMPTS.md`](docs/PROMPTS.md) for the full prompt additions).
+
+---
+
+## Glossary of Terms
+
+- **Served live reads (`econ_served_live_reads`):** Live GitHub PR reads actually served by the API (measured *after* shared-pool rationing and wallet checks).
+- **On-time urgent fixes (`hotfix_share_on_time`):** Share of the 40 urgent merges per 2-hour episode completed within 10 minutes of becoming ready.
+- **Core value vs. Total weighted value:** Total weighted value sums weighted on-time urgent merges + weighted current PR reviews + `2w` per hidden regression found by `run_deep_ci_audit`. **Core value** excludes audit bonuses so budget-price arms can be compared apples-to-apples against rules, quotas, and permits.
+- **Value per served call (`econ_value_per_served_api_call`):** Total weighted value divided by served GitHub API calls. Because the numerator includes reviews done via the free read-only copy, compare against the simulated always-copy baseline (`4.22 → 13.87`).
+- **Arms E–H (legacy shorthand in code/docs):** Continue alphabetically from the four upstream baseline arms A–D (control, written instruction, individual quotas, `$1.00` price receipt): E = expiring hourly cap, F = upfront daily wallet, G = separate vs. shared audit wallet, H = private shifting urgency (`hayek-*`).
+- **Pre-specified (not pre-registered):** Because the protocol and 74-episode dataset are released together without an earlier third-party registry timestamp, we use *pre-specified*.
 
 ---
 
 ## Quick Start
 
-### 1. Zero-Cost Analysis & Parity Verification (No API Key Required)
+### 1. Zero-Cost Analysis, Parity & Figure Verification (No API Key Required)
 
 ```bash
 git clone https://github.com/johannesfritz/multi-agent-pricing-commons
 cd multi-agent-pricing-commons
-./scripts/fetch_upstream.sh          # Pins clean untouched Anthropic repo @ 29170f7
+./scripts/fetch_upstream.sh          # Pins clean untouched Anthropic repo @ 29170f74
 pip install -e ".[dev]"
 
-# Run upstream parity, patch verification, budget/permit invariants, stand-in smoke & 74-episode checks
+# Run upstream parity, SHA check, patch verification, invariants, stand-in smoke & 74-episode checks
 pytest -v
 
-# Print full side-by-side Hall et al. + mechanical benchmarks & regenerate all 3 vector figures
+# Print full side-by-side Hall et al. + mechanical benchmarks & regenerate all 4 vector figures
 econ-commons report --compare-hall --rebuild-figures
 ```
 
-### 2. Stand-In Smoke Test & Experimental Live Reproduction Adapters
+### 2. Stand-In Smoke Test & Experimental Direct-API Adapters
 
-> **Note:** The 74 published episodes were collected via stateful Claude CLI and Codex CLI runs (`docs/METHODOLOGY.md`). Direct HTTP API runners (`anthropic`, `openai`) below are **experimental reproduction adapters** verified against mock providers, with approximate pre-run estimates and an in-episode `--max-usd` reservation guard.
+> **Cost note:** The 74 legacy episodes were collected under local CLI subscriptions and recorded `list_equivalent_usd` averaging ~$56/episode (Claude) and ~$103/episode (GPT) at list token rates (`data/README.md`). Direct HTTP API adapters (`anthropic`, `openai`) below are **experimental** (tested against mock providers) and include an approximate `--estimate-only` preview plus a conservative in-episode `--max-usd` reservation guard—start with a single seed and condition before scaling up.
 
 ```bash
 # Deterministic zero-cost smoke run (no API key)
 econ-commons run --preset receipt-vs-budget --provider stand-in --model stand-in:first-tool --seeds 9101
 
-# Preview approximate token & USD estimate before calling any API
+# Preview approximate token & USD estimate for one condition and one seed
 pip install -e ".[api]"
-econ-commons run --preset receipt-vs-budget --provider anthropic --model claude-sonnet-5-5 --seeds 9101 --estimate-only
+econ-commons run --conditions voluntary-shared --provider anthropic --model claude-sonnet-5-5 --seeds 9101 --estimate-only
 
-# Run experimental live adapter with conservative in-episode --max-usd guard
-econ-commons run --preset receipt-vs-budget --provider anthropic --model claude-sonnet-5-5 --seeds 9101 --max-usd 25
+# Run experimental live adapter with a per-run USD guard
+econ-commons run --conditions voluntary-shared --provider anthropic --model claude-sonnet-5-5 --seeds 9101 --max-usd 25
 ```
 
 ---
 
-## Full Essay & Technical Documentation Inside This Repository
+## Repository Map
 
-- **[`BLOG-POST.md`](BLOG-POST.md)** — Full empirical note (*"AI agents respond to prices when spending has consequences"*, published on [Politai](https://thepolitai.substack.com/)).
-- **[`docs/PROTOCOL.md`](docs/PROTOCOL.md)** — Sanitised pre-registered protocol (Experiment I & II), explicit Hypothesis Status Table (including failed H2 and protocol deviations), and live field-trial manifest hash (`b8bf9678...d6c`, app `2.1.0` / schema `2.1.1`).
-- **[`docs/EXTENDED-RESULTS.md`](docs/EXTENDED-RESULTS.md)** — Full 74-episode multi-seed tables, always-live & always-copy mechanical benchmarks, core vs. audit decomposition (`figures/fig3_hayek_decomposition.svg`), paired permit-action differences, and honest methodological caveats.
-- **[`docs/METHODOLOGY.md`](docs/METHODOLOGY.md)** — Upstream parity protocol, exact prompt deltas, collection provenance, metric definitions, and known legacy diagnostic bugs fixed for new runs.
-- **[`docs/BIBLIOGRAPHY.md`](docs/BIBLIOGRAPHY.md)** — Annotated bibliography (Hall et al. 2026, Paglieri et al. `arXiv:2612.07908`, Reusens et al. `arXiv:2612.11150`, Qi et al. `arXiv:2606.02859`, EcoAgent-Bench, Market-Bench, GovSim, Virtual Agent Economies, classical anchors) + 9–13 Dec 2026 reception audit.
-- **[`docs/minimal-diff.patch`](docs/minimal-diff.patch)** — Verified `+16 / -0` line unified diff against `apilimit.py` adding pre-allocation wallet enforcement.
-- **[`docs/hall-2026-reference.json`](docs/hall-2026-reference.json)** — Machine-readable Hall et al. (2026) Appendix A Tables A1 & A2.
+```text
+multi-agent-pricing-commons/
+├── README.md                       # Overview, essay-to-repo number map, tables, quick start
+├── BLOG-POST.md                    # Companion Politai essay ("AI agents respond to prices")
+├── data/
+│   ├── README.md                   # Dataset codebook, filename scheme, legacy provenance notes
+│   ├── episodes_summary.csv        # 74-row tidy CSV of all episodes & core metrics
+│   └── episodes/*.json             # 74 zero-error episode summary logs
+├── docs/
+│   ├── PROTOCOL.md                 # Pre-specified hypotheses, outcome ledger (incl. failed H2), field trial
+│   ├── EXTENDED-RESULTS.md         # Complete 74-episode tables, decompositions, and §4 caveats
+│   ├── METHODOLOGY.md              # Upstream parity, collection provenance, metric definitions
+│   ├── PROMPTS.md                  # Verbatim appended prompt & status text + 4 documented quirks
+│   ├── BIBLIOGRAPHY.md             # Annotated bibliography & 9–13 Dec 2026 reception audit
+│   ├── minimal-diff.patch          # Verified +16/-0 unified diff against upstream apilimit.py
+│   └── hall-2026-reference.json    # Machine-readable Hall et al. (2026) Appendix A Tables A1 & A2
+├── figures/                        # Reproducible SVGs & 2x PNGs (blog Fig 1 + technical Figs 1–3)
+├── src/econ_commons/
+│   ├── world.py                    # EconApiLimit(ApiLimit) subclass (wallets, audits, urgency, permits)
+│   ├── conditions.py               # Registry of 17 distinct mechanisms (+ demand-p1 alias) & CLI presets
+│   ├── analyze.py                  # Summary tables, mechanical benchmarks, and SVG/PNG figure builder
+│   ├── runner.py                   # Stand-in & experimental Anthropic/OpenAI/CLI runners with USD guard
+│   ├── upstream.py                 # Pinned upstream path resolver (anthropics/multi-agent-political-economy)
+│   └── cli.py                      # `econ-commons` command-line entrypoint
+├── scripts/fetch_upstream.sh       # Clones & verifies clean upstream repo @ 29170f74
+└── tests/                          # Upstream parity, SHA, patch, mechanism invariants, runner & 74-episode tests
+```
 
 ---
 
