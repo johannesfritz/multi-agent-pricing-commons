@@ -28,9 +28,10 @@ Upstream baseline pinned at `anthropics/multi-agent-political-economy` commit `2
 
 ## 2. Experiment II — Live Production Field-Trial Anchor
 
-Separately from the 74-episode simulation above, a randomised 50/50 field trial (`market` vs. `baseline`) is underway on live software development tasks:
+Separately from the 74-episode simulation above, a randomised 50/50 field trial (`market` vs. `baseline`) on live software development tasks was prepared on 13 December 2026. Its first job was created on 28 December 2026:
 
-- **Cutover Timestamp:** `2026-12-13T09:24:55Z`
+- **Correction (1 January 2027):** Earlier versions of this page said the trial was already underway on 13 December. Version `2.1.0` was switched on that day, but no trial job ran under it. The first randomised job was created at `2026-12-28T14:36:02Z` under version `2.2.0`. The trial was restarted later that day under version `2.2.1`. The hash and parameters below describe the version `2.1.0` set-up of 13 December.
+- **Cutover Timestamp (version `2.1.0` switched on, no trial jobs):** `2026-12-13T09:24:55Z`
 - **Software / Schema Versions:** Application version `2.1.0`, manifest schema version `2.1.1`
 - **Frozen `manifest.json` SHA-256:**
   ```text
